@@ -21,8 +21,7 @@ MAX_FAILED_LOGINS = 5
 LOCKOUT_MINUTES = 5
 GENERIC_LOGIN_ERROR = "E-posta veya parola hatalı."
 LOCKED_ACCOUNT_ERROR = (
-    "Çok fazla başarısız giriş denemesi yapıldı. "
-    "Lütfen 5 dakika sonra tekrar deneyin."
+    "Çok fazla başarısız giriş denemesi yapıldı. Lütfen 5 dakika sonra tekrar deneyin."
 )
 
 # Kullanıcı bulunamadığında zamanlama saldırısını önlemek için kullanılan sahte hash

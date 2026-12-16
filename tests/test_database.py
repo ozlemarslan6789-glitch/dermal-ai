@@ -54,8 +54,7 @@ def test_init_db_creates_nine_tables_and_seven_indexes(
         assert tables == EXPECTED_TABLES
 
         index_rows = conn.execute(
-            "SELECT name FROM sqlite_master WHERE type = 'index' "
-            "AND name LIKE 'ix_%';"
+            "SELECT name FROM sqlite_master WHERE type = 'index' AND name LIKE 'ix_%';"
         ).fetchall()
         indexes = {row["name"] for row in index_rows}
         assert indexes == EXPECTED_INDEXES
@@ -77,7 +76,12 @@ def test_foreign_key_cascade_deletes_user_records(
             cursor = conn.execute(
                 "INSERT INTO users (email, password_hash, display_name, consent_at) "
                 "VALUES (?, ?, ?, ?);",
-                ("ornek@dermal.local", b"fake_hash", "Test Kullanici", "2026-12-16T10:00:00Z"),
+                (
+                    "ornek@dermal.local",
+                    b"fake_hash",
+                    "Test Kullanici",
+                    "2026-12-16T10:00:00Z",
+                ),
             )
             user_id = cursor.lastrowid
             conn.execute(

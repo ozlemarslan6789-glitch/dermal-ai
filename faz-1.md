@@ -31,18 +31,18 @@ Dosyalar: `core/security.py`, `core/auth.py`, `tests/test_auth.py`
 
 ## Gün 3 – Güvenlik Adımı ve Kayıt / Giriş Ekranı
 Dosyalar: `core/ui.py`, `app.py`
-- [ ] **F1-G3-1** `core/ui.py`: `disclaimer()`, `page_header()`, `require_login()` (giriş yoksa uyarı + `st.stop()`), `logout()` (`st.session_state` temizliği).
-- [ ] **F1-G3-2** `app.py` Güvenlik Adımı & Giriş/Kayıt akışı:
+- [x] **F1-G3-1** `core/ui.py`: `disclaimer()`, `page_header()`, `require_login()` (giriş yoksa uyarı + `st.stop()`), `logout()` (`st.session_state` temizliği).
+- [x] **F1-G3-2** `app.py` Güvenlik Adımı & Giriş/Kayıt akışı:
   - Giriş yapmamış kullanıcıya önce **Açılış + Güvenlik & Veri Bilgilendirme Kartı** (verilerin yerel/şifreli saklandığı, tıbbi teşhis yapılmadığı, 18+ yaş beyanı).
   - `st.tabs(["Giriş Yap", "Kayıt Ol"])` içinde `st.form` formları; kayıt formunda zorunlu açık rıza onay kutusu.
-- [ ] **F1-G3-3** Giriş yapan kullanıcı için karşılama ve modül yönlendirme özeti + `/gun-bitir` ile commit.
+- [x] **F1-G3-3** Giriş yapan kullanıcı için karşılama ve modül yönlendirme özeti + `/gun-bitir` ile commit.
 - **Test:** Rıza kutusu işaretlenmeden kayıt engellenir; giriş sonrası oturum açılır, çıkışta kapanır.
 
 ## İlke Kapıları
-- **Güvenlik:** bcrypt + 72 bayt sınırı · parametreli SQL · `require_login()` · tek tip giriş hatası · 5 deneme kilidi · açık rıza kaydı (`consent_at`)
-- **Performans/Hız:** kısa ömürlü DB bağlantısı · indeksler hazır · formlar `st.form` içinde
-- **UX:** güvenlik adımı sade ve anlaşılır · hata sonrası form girdileri korunuyor · sabit uyarı bandı aktif
-- **Tasarım:** palet uyumu (`#1F5F5B`, `#F4F1EA`) · tek birincil düğme · 380 px mobil uyumlu görünüm
+- [x] **Güvenlik:** bcrypt + 72 bayt sınırı · parametreli SQL · `require_login()` · tek tip giriş hatası · 5 deneme kilidi · açık rıza kaydı (`consent_at`)
+- [x] **Performans/Hız:** kısa ömürlü DB bağlantısı · indeksler hazır · formlar `st.form` içinde
+- [x] **UX:** güvenlik adımı sade ve anlaşılır · hata sonrası form girdileri korunuyor · sabit uyarı bandı aktif
+- [x] **Tasarım:** palet uyumu (`#1F5F5B`, `#F4F1EA`) · tek birincil düğme · 380 px mobil uyumlu görünüm
 
 ## Bitiş Kriteri
 Güvenlik adımı, kayıt, giriş ve oturum koruması uçtan uca çalışıyor ve testler yeşil. **Sonraki:** `faz-2.md`
