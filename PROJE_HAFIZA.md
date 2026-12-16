@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 0 tamamlandı** → Sıradaki: **Faz 1** (`faz-1.md`)
-- Son tamamlanan madde: F0-G1-13
-- Bugünkü hedef: Faz 1 geçiş onayı (`F1-G1-1`)
+- Aktif faz: **Faz 1** (`faz-1.md`) – Gün 1 tamamlandı
+- Son tamamlanan madde: F1-G1-4
+- Bugünkü hedef: F1-G2-1 .. F1-G2-4 (Gün 2: Girdi doğrulama, bcrypt ve kimlik doğrulama)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)

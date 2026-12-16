@@ -6,9 +6,9 @@
 
 ## Gün 1 – Yapılandırma ve Genişletilmiş Veritabanı Şeması
 Dosyalar: `core/config.py`, `core/database.py`
-- [ ] **F1-G1-1** `core/config.py`: `python-dotenv` ile `.env` oku; `DB_PATH` (`data/dermal.db`, testler için ortam değişkeniyle geçersiz kılınabilir) ve AI limitlerini tanımla. Anahtarı loglama/yazdırma.
-- [ ] **F1-G1-2** `core/database.py`: `get_conn()` (`PRAGMA foreign_keys=ON; journal_mode=WAL; busy_timeout=3000`) + `init_db()`.
-- [ ] **F1-G1-3** 9 tabloluk şemayı oluştur:
+- [x] **F1-G1-1** `core/config.py`: `python-dotenv` ile `.env` oku; `DB_PATH` (`data/dermal.db`, testler için ortam değişkeniyle geçersiz kılınabilir) ve AI limitlerini tanımla. Anahtarı loglama/yazdırma.
+- [x] **F1-G1-2** `core/database.py`: `get_conn()` (`PRAGMA foreign_keys=ON; journal_mode=WAL; busy_timeout=3000`) + `init_db()`.
+- [x] **F1-G1-3** 9 tabloluk şemayı oluştur:
   - `users(id, email UNIQUE, password_hash BLOB, display_name, plan DEFAULT 'free', consent_at, failed_logins DEFAULT 0, locked_until, created_at)`
   - `profiles(user_id PK FK CASCADE, age_range, sensitivity, allergies JSON, concerns JSON, budget, updated_at)`
   - `quiz_results(id, user_id FK CASCADE, answers JSON, skin_type, scores JSON, created_at)`
@@ -18,7 +18,7 @@ Dosyalar: `core/config.py`, `core/database.py`
   - `progress_notes(id, user_id FK CASCADE, skin_score INTEGER, hydration_feel INTEGER, sensitivity_feel INTEGER, note, created_at)`
   - `chat_messages(id, user_id FK CASCADE, role, content, created_at)`
   - `ai_usage(id, user_id FK CASCADE, endpoint, created_at)`
-- [ ] **F1-G1-4** İndeksler: `ix_quiz_user`, `ix_analyses_user`, `ix_routines_user`, `ix_logs_user`, `ix_progress_user`, `ix_chat_user`, `ix_usage_user`.
+- [x] **F1-G1-4** İndeksler: `ix_quiz_user`, `ix_analyses_user`, `ix_routines_user`, `ix_logs_user`, `ix_progress_user`, `ix_chat_user`, `ix_usage_user`.
 - **Test:** `python -c "from core.database import init_db; init_db()"` → `data/dermal.db` içinde 9 tablo ve `foreign_keys=1`.
 
 ## Gün 2 – Girdi Doğrulama, Parola Güvenliği ve Kimlik Doğrulama
