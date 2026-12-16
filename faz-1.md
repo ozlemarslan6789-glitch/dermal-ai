@@ -23,10 +23,10 @@ Dosyalar: `core/config.py`, `core/database.py`
 
 ## Gün 2 – Girdi Doğrulama, Parola Güvenliği ve Kimlik Doğrulama
 Dosyalar: `core/security.py`, `core/auth.py`, `tests/test_auth.py`
-- [ ] **F1-G2-1** `core/security.py`: `valid_email()` (regex + ≤ 254), `valid_password()` (**8–72 bayt UTF-8**), `clean_text(s, max_len)`.
-- [ ] **F1-G2-2** `core/auth.py`: `hash_password` (`bcrypt.gensalt(rounds=12)`), `verify_password` (72 bayt üstü → `False`, çökme yok), `register(email, password, name, consent)`, `login(email, password)`.
-- [ ] **F1-G2-3** Güvenlik korumaları: zamanlama saldırısına karşı sahte hash (`_DUMMY`) ile `checkpw`, tek tip giriş hatası (“E-posta veya parola hatalı.”), 5 başarısız denemede 5 dk `locked_until` kilidi.
-- [ ] **F1-G2-4** `tests/test_auth.py` (≥ 7 test): başarılı kayıt, aynı e-posta reddi, rızasız kayıt reddi, kısa/73+ bayt parola reddi, SQL injection denemesi (`' OR 1=1 --`), 5 hatalı giriş kilidi.
+- [x] **F1-G2-1** `core/security.py`: `valid_email()` (regex + ≤ 254), `valid_password()` (**8–72 bayt UTF-8**), `clean_text(s, max_len)`.
+- [x] **F1-G2-2** `core/auth.py`: `hash_password` (`bcrypt.gensalt(rounds=12)`), `verify_password` (72 bayt üstü → `False`, çökme yok), `register(email, password, name, consent)`, `login(email, password)`.
+- [x] **F1-G2-3** Güvenlik korumaları: zamanlama saldırısına karşı sahte hash (`_DUMMY`) ile `checkpw`, tek tip giriş hatası (“E-posta veya parola hatalı.”), 5 başarısız denemede 5 dk `locked_until` kilidi.
+- [x] **F1-G2-4** `tests/test_auth.py` (≥ 7 test): başarılı kayıt, aynı e-posta reddi, rızasız kayıt reddi, kısa/73+ bayt parola reddi, SQL injection denemesi (`' OR 1=1 --`), 5 hatalı giriş kilidi.
 - **Test:** `pytest -q tests/test_auth.py` yeşil, `bandit -r core` temiz.
 
 ## Gün 3 – Güvenlik Adımı ve Kayıt / Giriş Ekranı

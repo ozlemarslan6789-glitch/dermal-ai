@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 1** (`faz-1.md`) – Gün 1 tamamlandı
-- Son tamamlanan madde: F1-G1-4
-- Bugünkü hedef: F1-G2-1 .. F1-G2-4 (Gün 2: Girdi doğrulama, bcrypt ve kimlik doğrulama)
+- Aktif faz: **Faz 1** (`faz-1.md`) – Gün 2 tamamlandı
+- Son tamamlanan madde: F1-G2-4
+- Bugünkü hedef: F1-G3-1 .. F1-G3-3 (Gün 3: Güvenlik adımı ve kayıt/giriş ekranı)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)
@@ -19,6 +19,6 @@
 - (yok)
 
 ## Son 3 commit mesajı
+- `Faz 1 Gun 2: girdi dogrulama ve bcrypt kimlik dogrulama`
+- `Faz 1 Gun 1: yapilandirma ve SQLite sema kurulumu`
 - `Faz 0: kurulum ve acilis iskeleti`
-- `Yol haritasi dosyalari proje kok dizinine eklendi`
-- `Add files via upload`
