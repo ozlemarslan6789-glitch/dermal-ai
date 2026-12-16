@@ -1,0 +1,15 @@
+[server]
+enableXsrfProtection = true
+maxUploadSize = 5
+
+[client]
+showErrorDetails = "none"
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+primaryColor = "#1F5F5B"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F4F1EA"
+textColor = "#222222"

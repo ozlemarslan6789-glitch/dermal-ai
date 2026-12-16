@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 0** (`faz-0.md`)
-- Son tamamlanan madde: —
-- Bugünkü hedef: F0-G1-1
+- Aktif faz: **Faz 0 tamamlandı** → Sıradaki: **Faz 1** (`faz-1.md`)
+- Son tamamlanan madde: F0-G1-13
+- Bugünkü hedef: Faz 1 geçiş onayı (`F1-G1-1`)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)
@@ -19,4 +19,6 @@
 - (yok)
 
 ## Son 3 commit mesajı
-- (yok)
+- `Faz 0: kurulum ve acilis iskeleti`
+- `Yol haritasi dosyalari proje kok dizinine eklendi`
+- `Add files via upload`
