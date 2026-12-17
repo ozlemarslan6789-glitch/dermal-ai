@@ -18,19 +18,19 @@ Dosyalar: `core/image_utils.py`, `core/ai_client.py`, `tests/test_image.py`
 
 ## Gün 2 – Görsel Değerlendirme İstemleri ve Çıktı Filtresi
 Dosyalar: `core/photo_analyzer.py`, `tests/test_photo.py`
-- [ ] **F3-G2-1** Sabit sistem istemi (`PHOTO_SYSTEM_PROMPT`):
+- [x] **F3-G2-1** Sabit sistem istemi (`PHOTO_SYSTEM_PROMPT`):
   - Yalnızca gözlemlenebilir genel cilt özelliklerini (parlama/yağlanma eğilimi, kuruluk/pullanma görünümü, ton eşitliği, gözenek görünümü) kozmetik açıdan yorumla.
   - **Kesin yasaklar:** hastalık adı, tıbbi teşhis, lezyon/ben yorumu, ilaç/tedavi önerisi, yaş veya kimlik tahmini **YASAK**. En fazla 120 kelime, temkinli Türkçe (“gözlemlenebilir genel özelliklere göre...”).
-- [ ] **F3-G2-2** Çıktı güvenlik filtresi (`sanitize_photo_output`): yanıtta yasaklı tıbbi terim/hastalık/ilaç kelimesi geçerse çıktıyı engelle ve güvenli genel değerlendirme metnine düş.
-- [ ] **F3-G2-3** `analyze_skin_photo(user_id, image_bytes, profile_summary)` → hız sınırı kontrolü (`check_rate_limit`) + AI çağrısı + sonucu `analyses` tablosuna `kind="photo"` olarak **yalnızca metin** kaydet (fotoğraf saklanmaz).
+- [x] **F3-G2-2** Çıktı güvenlik filtresi (`sanitize_photo_output`): yanıtta yasaklı tıbbi terim/hastalık/ilaç kelimesi geçerse çıktıyı engelle ve güvenli genel değerlendirme metnine düş.
+- [x] **F3-G2-3** `analyze_skin_photo(user_id, image_bytes, profile_summary)` → hız sınırı kontrolü (`check_rate_limit`) + AI çağrısı + sonucu `analyses` tablosuna `kind="photo"` olarak **yalnızca metin** kaydet (fotoğraf saklanmaz).
 - **Test:** `pytest -q tests/test_photo.py` (sahte/mock AI yanıtıyla tıbbi terim filtresi testi dahil).
 
 ## Gün 3 – Fotoğraf Yükleme ve Analiz Sonuçları Ekranı
 Dosya: `pages/2_Fotograf_Analizi.py`
-- [ ] **F3-G3-1** `require_login()`, `page_header("Fotoğraf ile Genel Cilt Değerlendirmesi", "İsteğe bağlı görsel kozmetik ön değerlendirme")`, `disclaimer()`.
-- [ ] **F3-G3-2** **Zorunlu Açık Rıza Adımı:** “Fotoğrafımın sunucuda saklanmayacağını, EXIF verilerinin silinerek yalnızca genel kozmetik özellik analizi için yapay zekâ servisine iletileceğini onaylıyorum (18+ yaş)” kutusu işaretlenmeden `st.file_uploader` kapalı kalır.
-- [ ] **F3-G3-3** Fotoğraf çekim ipuçları (gün ışığı, filtresiz, makyajsız) + yükleme → `st.spinner("Görsel güvenli işleniyor ve değerlendiriliyor...")` → **Analiz Sonuçları Kartı** (genel gözlemler, odaklanılabilecek bakım alanları, “İçerik Analizine Git” ve “Rutin Oluştur” düğmeleri).
-- [ ] **F3-G3-4** API anahtarı yoksa veya kota dolduysa uygulama çökmez; bilgilendirici mesaj gösterilir. Geçmiş fotoğraf metin özetleri altta listelenir. `/gun-bitir` ile commit.
+- [x] **F3-G3-1** `require_login()`, `page_header("Fotoğraf ile Genel Cilt Değerlendirmesi", "İsteğe bağlı görsel kozmetik ön değerlendirme")`, `disclaimer()`.
+- [x] **F3-G3-2** **Zorunlu Açık Rıza Adımı:** “Fotoğrafımın sunucuda saklanmayacağını, EXIF verilerinin silinerek yalnızca genel kozmetik özellik analizi için yapay zekâ servisine iletileceğini onaylıyorum (18+ yaş)” kutusu işaretlenmeden `st.file_uploader` kapalı kalır.
+- [x] **F3-G3-3** Fotoğraf çekim ipuçları (gün ışığı, filtresiz, makyajsız) + yükleme → `st.spinner("Görsel güvenli işleniyor ve değerlendiriliyor...")` → **Analiz Sonuçları Kartı** (genel gözlemler, odaklanılabilecek bakım alanları, “İçerik Analizine Git” ve “Rutin Oluştur” düğmeleri).
+- [x] **F3-G3-4** API anahtarı yoksa veya kota dolduysa uygulama çökmez; bilgilendirici mesaj gösterilir. Geçmiş fotoğraf metin özetleri altta listelenir. `/gun-bitir` ile commit.
 - **Test:** Rızasız yükleme kapalı; fotoğraf yüklendiğinde sonuç kartı açılır ve diskte dosya kalmaz.
 
 ## İlke Kapıları
