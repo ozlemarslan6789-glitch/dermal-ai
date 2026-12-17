@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 3** (`faz-3.md`) — Gün 3 tamamlandı (Faz 3 bitti)
-- Son tamamlanan madde: F3-G3-1..4 (`pages/2_Fotograf_Analizi.py`, `tests/test_photo_page.py`, 63/63 test yeşil)
-- Bugünkü hedef: Faz 4 Gün 1 (`faz-4.md` – Ürün İçerik / INCI Analizi)
+- Aktif faz: **Faz 4** (`faz-4.md`) — Tamamlandı (Gün 3 bitti)
+- Son tamamlanan madde: F4-G3-1..4 (`pages/3_Icerik_Analizi.py` – Ürün İçerik Analizi Ekranı)
+- Bugünkü hedef: Faz 5 Gün 1 (`faz-5.md`)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)

@@ -1,0 +1,402 @@
+[
+  {
+    "name": "aqua",
+    "aliases": ["water", "eau", "purified water"],
+    "category": "Çözücü",
+    "benefits": ["Formülasyonun temel taşıdır", "Diğer bileşenlerin cilde dağılmasına yardımcı olur"],
+    "irritation_risk": "düşük",
+    "notes": "Kozmetik ürünlerin büyük çoğunluğunda ana çözücü olarak kullanılır ve genellikle her cilt tipi tarafından iyi tolere edilir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "glycerin",
+    "aliases": ["glycerol", "vegetable glycerin"],
+    "category": "Nemlendirici (Humektan)",
+    "benefits": ["Cilde nem çekmeye yardımcı olur", "Cilt bariyerinin nem dengesini destekler"],
+    "irritation_risk": "düşük",
+    "notes": "Klasik ve güvenli bir nem tutucudur; kuruluk hissini azaltmaya yardımcı olabilir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "hyaluronic acid",
+    "aliases": ["sodium hyaluronate", "hydrolyzed hyaluronic acid"],
+    "category": "Nemlendirici (Humektan)",
+    "benefits": ["Yoğun nem tutma kapasitesine sahiptir", "Cildin daha dolgun ve pürüzsüz görünmesine katkı sağlar"],
+    "irritation_risk": "düşük",
+    "notes": "Nemli cilt üzerine uygulandığında nemi hapsetmeye daha iyi yardımcı olabilir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "niacinamide",
+    "aliases": ["vitamin b3", "nicotinamide"],
+    "category": "Aktif / Bariyer Desteği",
+    "benefits": ["Cilt bariyerini güçlendirmeye yardımcı olur", "Yağ dengesini destekleyebilir", "Cilt tonunun daha eşit görünmesine katkı sağlar"],
+    "irritation_risk": "düşük",
+    "notes": "Genellikle %2–%5 oranlarında iyi tolere edilir; yüksek oranlarda hassas ciltlerde hafif kızarıklık görülebilir.",
+    "caution_for": ["hassas"],
+    "avoid_with": []
+  },
+  {
+    "name": "panthenol",
+    "aliases": ["provitamin b5", "d-panthenol", "dl-panthenol"],
+    "category": "Yatıştırıcı / Nemlendirici",
+    "benefits": ["Cildi yatıştırmaya yardımcı olur", "Nem kaybını azaltmayı destekler"],
+    "irritation_risk": "düşük",
+    "notes": "Hassas veya kurumuş ciltler için geliştirilen ürünlerde sıkça tercih edilen nazik bir bileşendir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "ceramide np",
+    "aliases": ["ceramide 3", "ceramides"],
+    "category": "Bariyer Onarıcı (Lipit)",
+    "benefits": ["Cilt bariyerinin doğal yapısını destekler", "Nem kaybını önlemeye yardımcı olur"],
+    "irritation_risk": "düşük",
+    "notes": "Cildin doğal lipit yapısıyla uyumludur; özellikle kuru ve hassas ciltler için uygundur.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "squalane",
+    "aliases": ["plant squalane", "olive squalane"],
+    "category": "Yumuşatıcı (Emoliyan)",
+    "benefits": ["Ağırlık yapmadan cildi yumuşatır", "Nem bariyerini desteklemeye yardımcı olur"],
+    "irritation_risk": "düşük",
+    "notes": "Hafif yapılıdır ve gözenekleri tıkama eğilimi genellikle düşüktür.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "shea butter",
+    "aliases": ["butyrospermum parkii butter", "butyrospermum parkii"],
+    "category": "Yumuşatıcı / Besleyici",
+    "benefits": ["Kuru cildi yumuşatmaya yardımcı olur", "Cilt yüzeyinde koruyucu bir nem tabakası oluşturur"],
+    "irritation_risk": "düşük",
+    "notes": "Yoğun yapılıdır; çok yağlı veya akneye meyilli ciltlerde ağır hissedilebilir.",
+    "caution_for": ["yağlı"],
+    "avoid_with": []
+  },
+  {
+    "name": "allantoin",
+    "aliases": ["5-ureidohydantoin"],
+    "category": "Yatıştırıcı",
+    "benefits": ["Cildi sakinleştirmeye yardımcı olur", "Pürüzsüzlük hissini destekler"],
+    "irritation_risk": "düşük",
+    "notes": "Hassasiyet eğilimli ciltler için formüle edilen ürünlerde yaygın olarak kullanılır.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "urea",
+    "aliases": ["carbamide", "hydroxyethyl urea"],
+    "category": "Nemlendirici / Nazik Eksfoliyan",
+    "benefits": ["Cildin nem tutma kapasitesini artırır", "Pürüzlü yüzeylerin yumuşamasına yardımcı olur"],
+    "irritation_risk": "düşük",
+    "notes": "Düşük oranlarda (%2–%5) nemlendiricidir; yüksek oranlarda hassas ciltlerde hafif batma hissi yapabilir.",
+    "caution_for": ["hassas"],
+    "avoid_with": []
+  },
+  {
+    "name": "zinc oxide",
+    "aliases": ["ci 77947"],
+    "category": "Mineral Güneş Filtresi / Yatıştırıcı",
+    "benefits": ["Geniş spektrumlu UV koruması sağlamaya yardımcı olur", "Cildi yatıştırıcı etki gösterebilir"],
+    "irritation_risk": "düşük",
+    "notes": "Fiziksel (mineral) güneş koruyucularda sık kullanılır; ciltte hafif beyazlık bırakabilir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "titanium dioxide",
+    "aliases": ["ci 77891"],
+    "category": "Mineral Güneş Filtresi",
+    "benefits": ["UV ışınlarına karşı fiziksel koruma sağlar"],
+    "irritation_risk": "düşük",
+    "notes": "Hassas ciltler tarafından genellikle iyi tolere edilen mineral bir UV filtresidir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "retinol",
+    "aliases": ["vitamin a", "retinyl palmitate"],
+    "category": "Aktif (A Vitamini Türevi)",
+    "benefits": ["Cilt yenilenme görünümünü destekler", "İnce çizgi ve doku görünümünün iyileşmesine yardımcı olabilir"],
+    "irritation_risk": "yüksek",
+    "notes": "Özellikle başlangıçta kuruluk, soyulma ve hassasiyet oluşturabilir; akşam rutininde ve güneş koruyucu ile birlikte kullanılması önerilir.",
+    "caution_for": ["hassas", "kuru"],
+    "avoid_with": ["salicylic acid", "glycolic acid", "lactic acid", "benzoyl peroxide", "ascorbic acid"]
+  },
+  {
+    "name": "salicylic acid",
+    "aliases": ["bha", "beta hydroxy acid"],
+    "category": "Eksfoliyan (BHA)",
+    "benefits": ["Gözeneklerin arındırılmasına yardımcı olur", "Fazla yağ görünümünü dengelemeyi destekler"],
+    "irritation_risk": "orta",
+    "notes": "Yağda çözünür yapısı sayesinde karma ve yağlı ciltlerde sık tercih edilir; aşırı kullanımda kuruluk yapabilir.",
+    "caution_for": ["kuru", "hassas"],
+    "avoid_with": ["retinol", "glycolic acid", "lactic acid", "ascorbic acid"]
+  },
+  {
+    "name": "glycolic acid",
+    "aliases": ["aha", "alpha hydroxy acid"],
+    "category": "Eksfoliyan (AHA)",
+    "benefits": ["Ölü deri hücrelerinin nazikçe uzaklaştırılmasına yardımcı olur", "Daha aydınlık bir cilt görünümünü destekler"],
+    "irritation_risk": "yüksek",
+    "notes": "Küçük molekül yapısı nedeniyle cilde hızlı nüfuz eder ve hassas ciltlerde karıncalanma yapabilir. Gündüz mutlaka güneş koruyucu kullanılmalıdır.",
+    "caution_for": ["hassas", "kuru"],
+    "avoid_with": ["retinol", "salicylic acid", "ascorbic acid", "benzoyl peroxide"]
+  },
+  {
+    "name": "lactic acid",
+    "aliases": ["lactate"],
+    "category": "Eksfoliyan (AHA)",
+    "benefits": ["Cilt yüzeyini nazikçe pürüzsüzleştirmeye yardımcı olur", "Nem tutma özelliğine katkı sağlar"],
+    "irritation_risk": "orta",
+    "notes": "Glikolik aside göre genellikle daha nazik bir AHA çeşididir; yine de güneş hassasiyetini artırabilir.",
+    "caution_for": ["hassas"],
+    "avoid_with": ["retinol", "salicylic acid", "ascorbic acid"]
+  },
+  {
+    "name": "ascorbic acid",
+    "aliases": ["l-ascorbic acid", "vitamin c"],
+    "category": "Antioksidan",
+    "benefits": ["Çevresel faktörlere karşı antioksidan koruma sağlar", "Cilt tonunun daha canlı görünmesine yardımcı olur"],
+    "irritation_risk": "orta",
+    "notes": "Saf C vitamini düşük pH gerektirir; hassas ciltlerde hafif batma hissi oluşturabilir.",
+    "caution_for": ["hassas"],
+    "avoid_with": ["retinol", "glycolic acid", "salicylic acid", "lactic acid", "benzoyl peroxide"]
+  },
+  {
+    "name": "tocopherol",
+    "aliases": ["vitamin e", "tocopheryl acetate"],
+    "category": "Antioksidan / Yumuşatıcı",
+    "benefits": ["Cildi çevresel stres faktörlerine karşı korumaya yardımcı olur", "Nem bariyerini destekler"],
+    "irritation_risk": "düşük",
+    "notes": "Genellikle C vitamini ile birlikte formüle edildiğinde antioksidan desteği güçlenir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "azelaic acid",
+    "aliases": ["azelaic"],
+    "category": "Aktif / Ton Eşitleyici",
+    "benefits": ["Cilt tonunun daha dengeli görünmesine yardımcı olur", "Kızarıklık görünümünü yatıştırmayı destekler"],
+    "irritation_risk": "orta",
+    "notes": "Genellikle diğer asitlere kıyasla daha iyi tolere edilir; ilk kullanımlarda hafif kaşıntı hissi olabilir.",
+    "caution_for": ["hassas"],
+    "avoid_with": []
+  },
+  {
+    "name": "benzoyl peroxide",
+    "aliases": ["bpo"],
+    "category": "Arındırıcı Aktif",
+    "benefits": ["Cilt yüzeyindeki fazla yağı ve birikimi azaltmaya yardımcı olur"],
+    "irritation_risk": "yüksek",
+    "notes": "Kuruluk, soyulma ve kumaşlarda renk açılması yapabilir; hassas ciltlerde dikkatli kullanılmalıdır.",
+    "caution_for": ["hassas", "kuru"],
+    "avoid_with": ["retinol", "glycolic acid", "ascorbic acid"]
+  },
+  {
+    "name": "fragrance/parfum",
+    "aliases": ["parfum", "fragrance", "aroma"],
+    "category": "Koku Verici",
+    "benefits": ["Ürüne hoş bir koku kazandırır"],
+    "irritation_risk": "yüksek",
+    "notes": "Cilt bakımı açısından faydası yoktur; hassas ve alerjiye eğilimli ciltlerde tahriş riski taşıyabilir.",
+    "caution_for": ["hassas", "koku hassasiyeti"],
+    "avoid_with": []
+  },
+  {
+    "name": "alcohol denat.",
+    "aliases": ["alcohol denat", "denatured alcohol", "sd alcohol"],
+    "category": "Çözücü / Doku İyileştirici",
+    "benefits": ["Ürünün ciltte hızlı kurumasını ve hafif hissedilmesini sağlar"],
+    "irritation_risk": "yüksek",
+    "notes": "Üst sıralarda yer aldığında cilt bariyerini kurutabilir ve hassasiyeti artırabilir.",
+    "caution_for": ["kuru", "hassas"],
+    "avoid_with": []
+  },
+  {
+    "name": "menthol",
+    "aliases": ["peppermint oil", "mentha piperita"],
+    "category": "Serinletici / Koku Bileşeni",
+    "benefits": ["Uygulama anında ferahlık ve serinlik hissi verir"],
+    "irritation_risk": "yüksek",
+    "notes": "Serinlik hissi verse de hassas ciltlerde kızarıklık ve tahrişe yol açabilir.",
+    "caution_for": ["hassas", "koku hassasiyeti"],
+    "avoid_with": []
+  },
+  {
+    "name": "limonene",
+    "aliases": ["d-limonene"],
+    "category": "Koku Bileşeni (Alerjen)",
+    "benefits": ["Narenciye benzeri koku profili sağlar"],
+    "irritation_risk": "orta",
+    "notes": "Hava ile temas ettiğinde oksitlenerek hassas ciltlerde alerjik reaksiyon riskini artırabilir.",
+    "caution_for": ["hassas", "koku hassasiyeti"],
+    "avoid_with": []
+  },
+  {
+    "name": "linalool",
+    "aliases": ["linalyl acetate"],
+    "category": "Koku Bileşeni (Alerjen)",
+    "benefits": ["Çiçeksi ve hafif koku verir"],
+    "irritation_risk": "orta",
+    "notes": "Doğal uçucu yağlarda da bulunan yaygın bir koku bileşenidir; koku hassasiyeti olanlar dikkat etmelidir.",
+    "caution_for": ["hassas", "koku hassasiyeti"],
+    "avoid_with": []
+  },
+  {
+    "name": "essential oils",
+    "aliases": ["lavender oil", "tea tree oil", "citrus oil"],
+    "category": "Bitkisel Uçucu Yağ",
+    "benefits": ["Doğal aroma ve bazı ürünlerde ferahlatıcı etki sağlar"],
+    "irritation_risk": "yüksek",
+    "notes": "Doğal olmaları tahriş etmeyecekleri anlamına gelmez; hassas ciltlerde duyarlılık oluşturabilirler.",
+    "caution_for": ["hassas", "koku hassasiyeti"],
+    "avoid_with": []
+  },
+  {
+    "name": "phenoxyethanol",
+    "aliases": ["2-phenoxyethanol"],
+    "category": "Koruyucu",
+    "benefits": ["Ürünü bakteri ve küf oluşumuna karşı korur", "Raf ömrünün güvenli kalmasını sağlar"],
+    "irritation_risk": "düşük",
+    "notes": "Parabenlere alternatif olarak sık kullanılan, yasal sınırlar içinde genellikle güvenli kabul edilen bir koruyucudur.",
+    "caution_for": ["hassas"],
+    "avoid_with": []
+  },
+  {
+    "name": "ethylhexylglycerin",
+    "aliases": ["octoxyglycerin"],
+    "category": "Koruyucu Destekleyici / Nemlendirici",
+    "benefits": ["Koruyucu sistemin etkinliğini artırır", "Cilde hafif yumuşaklık hissi verir"],
+    "irritation_risk": "düşük",
+    "notes": "Genellikle fenoksietanol ile birlikte nazik bir koruyucu ikilisi olarak kullanılır.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "sodium lauryl sulfate",
+    "aliases": ["sls"],
+    "category": "Yüzey Aktif (Temizleyici)",
+    "benefits": ["Güçlü köpürme ve yağ/kir arındırma sağlar"],
+    "irritation_risk": "yüksek",
+    "notes": "Yüz temizleyicilerinde cilt bariyerini kurutma ve tahriş etme potansiyeli yüksektir; durulanan ürünlerde bile hassas ciltleri zorlayabilir.",
+    "caution_for": ["kuru", "hassas"],
+    "avoid_with": []
+  },
+  {
+    "name": "cocamidopropyl betaine",
+    "aliases": ["capb"],
+    "category": "Yüzey Aktif (Nazik Temizleyici)",
+    "benefits": ["Nazik köpük oluşturur", "Cildi kurutmadan temizlemeye yardımcı olur"],
+    "irritation_risk": "düşük",
+    "notes": "SLS gibi sert sülfatlara kıyasla cilt dostu bir yardımcı temizleyicidir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "dimethicone",
+    "aliases": ["polydimethylsiloxane"],
+    "category": "Silikon / Koruyucu Bariyer",
+    "benefits": ["Ciltte ipeksi ve pürüzsüz bir his bırakır", "Nem kaybını azaltmaya yardımcı olur"],
+    "irritation_risk": "düşük",
+    "notes": "Gözenek tıkama potansiyeli genellikle düşüktür ve hassas ciltler tarafından iyi tolere edilir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "petrolatum",
+    "aliases": ["vaseline", "petroleum jelly"],
+    "category": "Oklüzif (Nem Hapsedici)",
+    "benefits": ["Ciltteki nem kaybını en güçlü şekilde azaltmaya yardımcı olur", "Kuru ve çatlamış bölgeleri korur"],
+    "irritation_risk": "düşük",
+    "notes": "Çok yoğun bir koruyucudur; akneye yatkın ciltlerde tek başına ağır hissedilebilir.",
+    "caution_for": ["yağlı"],
+    "avoid_with": []
+  },
+  {
+    "name": "mineral oil",
+    "aliases": ["paraffinum liquidum"],
+    "category": "Yumuşatıcı / Oklüzif",
+    "benefits": ["Nemi cilde hapsetmeye yardımcı olur", "Cildi yumuşatır"],
+    "irritation_risk": "düşük",
+    "notes": "Kozmetik saflıktaki mineral yağ genellikle alerjik reaksiyon riski çok düşük, kararlı bir bileşendir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "caffeine",
+    "aliases": ["1,3,7-trimethylxanthine"],
+    "category": "Antioksidan / Canlandırıcı",
+    "benefits": ["Göz çevresindeki şişkinlik görünümünün azalmasına yardımcı olabilir", "Antioksidan destek sağlar"],
+    "irritation_risk": "düşük",
+    "notes": "Özellikle göz çevresi serumlarında sıkça yer alır ve genellikle iyi tolere edilir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "centella asiatica",
+    "aliases": ["cica", "madecassoside", "asiaticoside", "gotu kola"],
+    "category": "Yatıştırıcı / Bitkisel Öz",
+    "benefits": ["Hassaslaşmış cildi yatıştırmaya yardımcı olur", "Cilt bariyerinin toparlanmasını destekler"],
+    "irritation_risk": "düşük",
+    "notes": "Kızarıklık ve hassasiyet eğilimli ciltler için en popüler yatıştırıcı bileşenlerden biridir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "green tea extract",
+    "aliases": ["camellia sinensis leaf extract", "egcg"],
+    "category": "Antioksidan / Yatıştırıcı",
+    "benefits": ["Antioksidan koruma sağlar", "Yağ dengesini ve yatışmayı destekleyebilir"],
+    "irritation_risk": "düşük",
+    "notes": "Hemen her cilt tipine uyum sağlayabilen nazik bir bitkisel içeriktir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "bisabolol",
+    "aliases": ["alpha-bisabolol", "levomenol"],
+    "category": "Yatıştırıcı",
+    "benefits": ["Cildi sakinleştirmeye ve konfor hissini artırmaya yardımcı olur"],
+    "irritation_risk": "düşük",
+    "notes": "Papatya özünden elde edilen veya sentetik olarak üretilen çok nazik bir yatıştırıcıdır.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "citric acid",
+    "aliases": ["e330"],
+    "category": "pH Düzenleyici",
+    "benefits": ["Ürünün pH seviyesini cilde uygun aralıkta dengeler"],
+    "irritation_risk": "düşük",
+    "notes": "İçerik listesinin sonunda yer aldığında yalnızca pH ayarı içindir; yüksek oranlarda kullanılmadıkça tahriş riski düşüktür.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "xanthan gum",
+    "aliases": ["e415"],
+    "category": "Kıvam Arttırıcı",
+    "benefits": ["Ürüne jel veya losyon kıvamı kazandırır", "Formülün homojen kalmasını sağlar"],
+    "irritation_risk": "düşük",
+    "notes": "Doğal fermantasyonla elde edilen, cilt için tamamen nötr ve güvenli bir kıvam vericidir.",
+    "caution_for": [],
+    "avoid_with": []
+  },
+  {
+    "name": "galactomyces",
+    "aliases": ["galactomyces ferment filtrate", "gff"],
+    "category": "Fermente İçerik",
+    "benefits": ["Cildin daha nemli ve parlak görünmesine yardımcı olabilir", "Cilt dokusunun pürüzsüzleşmesini destekler"],
+    "irritation_risk": "düşük",
+    "notes": "Maya fermantasyonundan elde edilir; çoğu cilt tipinde iyi tolere edilir.",
+    "caution_for": ["hassas"],
+    "avoid_with": []
+  }
+]
