@@ -6,14 +6,14 @@
 
 ## Gün 1 – Güvenli Görsel İşleme ve AI İstemci Altyapısı
 Dosyalar: `core/image_utils.py`, `core/ai_client.py`, `tests/test_image.py`
-- [ ] **F3-G1-1** `core/image_utils.py → prepare_safe_image(uploaded_file) -> bytes`:
+- [x] **F3-G1-1** `core/image_utils.py → prepare_safe_image(uploaded_file) -> bytes`:
   - Uzantı ve MIME kontrolü (yalnızca `JPG/JPEG` ve `PNG`).
   - Boyut kontrolü (`≤ 5 MB`).
   - `Image.open(f, formats=["PNG", "JPEG"])` ve `verify()`.
   - Piksel sınırı kontrolü + **yeni görüntü oluşturarak tüm EXIF/konum verisini silme**.
   - `thumbnail((1024, 1024))` ve bellekte (`BytesIO`) JPEG kalitesi ~85 olarak sıkıştırma. **Diske kesinlikle yazılmaz.**
-- [ ] **F3-G1-2** `core/ai_client.py`: `ask_text(...)` ve `ask_vision(system_prompt, image_bytes, user_note)` temel sarmalayıcısı (`timeout=AI_TIMEOUT`, 1 yeniden deneme, hata durumunda teknik detay gizleyen `AIUnavailable` istisnası).
-- [ ] **F3-G1-3** `tests/test_image.py`: geçersiz dosya (PDF/TXT), 6 MB dosya reddi, EXIF bilgili JPEG yüklendiğinde çıktı baytlarında EXIF kalmadığının testi.
+- [x] **F3-G1-2** `core/ai_client.py`: `ask_text(...)` ve `ask_vision(system_prompt, image_bytes, user_note)` temel sarmalayıcısı (`timeout=AI_TIMEOUT`, 1 yeniden deneme, hata durumunda teknik detay gizleyen `AIUnavailable` istisnası).
+- [x] **F3-G1-3** `tests/test_image.py`: geçersiz dosya (PDF/TXT), 6 MB dosya reddi, EXIF bilgili JPEG yüklendiğinde çıktı baytlarında EXIF kalmadığının testi.
 - **Test:** `pytest -q tests/test_image.py` yeşil; proje klasöründe geçici görsel dosyası oluşmuyor.
 
 ## Gün 2 – Görsel Değerlendirme İstemleri ve Çıktı Filtresi

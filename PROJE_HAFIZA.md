@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 2** (`faz-2.md`) — Gün 3 tamamlandı (Faz 2 bitti)
-- Son tamamlanan madde: F2-G3-4 (`pages/1_Cilt_Profili.py`, `app.py` özet kartı, `tests/test_profile_page.py`, 41/41 test yeşil)
-- Bugünkü hedef: Faz 3 Gün 1 (`faz-3.md` – Fotoğraf Analizi altyapısı)
+- Aktif faz: **Faz 3** (`faz-3.md`) — Gün 1 tamamlandı
+- Son tamamlanan madde: F3-G1-1..3 (`core/image_utils.py`, `core/ai_client.py`, `tests/test_image.py`, 47/47 test yeşil)
+- Bugünkü hedef: Faz 3 Gün 2 (`faz-3.md` – Görsel Değerlendirme İstemleri ve Çıktı Filtresi)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)
@@ -20,6 +20,6 @@
 - (yok)
 
 ## Son 3 commit mesajı
+- `Faz 3 Gun 1: guvenli gorsel isleme, EXIF temizleme ve AI istemci altyapisi`
 - `Faz 2 Gun 3: cilt profili ekrani, 10 soruluk test arayuzu ve ana panel ozet karti`
-- `Faz 1 Gun 3: guvenlik adimi, kayit/giris ekrani ve oturum korumasi`
-- `Faz 1 Gun 2: girdi dogrulama ve bcrypt kimlik dogrulama`
+- `Faz 2 Gun 1-2: cilt tipi test motoru ve cilt profili mantigi`
