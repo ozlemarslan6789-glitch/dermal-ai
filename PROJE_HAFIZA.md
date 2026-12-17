@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 1 tamamlandı** → Sıradaki: **Faz 2** (`faz-2.md`, kullanıcı onayı bekleniyor)
-- Son tamamlanan madde: F1-G3-3
-- Bugünkü hedef: Faz 2 geçiş onayı (`F2-G1-1`)
+- Aktif faz: **Faz 2** (`faz-2.md`) — Gün 2 tamamlandı
+- Son tamamlanan madde: F2-G2-3 (`core/profile.py` + `tests/test_profile.py`, 7/7 test yeşil)
+- Bugünkü hedef: Faz 2 Gün 3 (`F2-G3-1`..`F2-G3-4`, `pages/1_Cilt_Profili.py` ve `app.py` özet kartı)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)

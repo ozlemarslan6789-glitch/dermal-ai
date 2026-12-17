@@ -6,19 +6,19 @@
 
 ## Gün 1 – Cilt Tipi Test Motoru
 Dosyalar: `core/skin_quiz.py`, `tests/test_quiz.py`
-- [ ] **F2-G1-1** `QUESTIONS` sabiti (10 soru, 3–4 seçenek): yıkama sonrası gerginlik, öğlen parlaklık, gözenek görünümü, yeni ürüne tepki, güneşte kızarma, pullanma, T bölgesi, yanaklar, ürün tutunması, mevsim geçişi. Her seçenek `{"kuru", "yagli", "hassas"}` puanları (0–2) taşır.
-- [ ] **F2-G1-2** `calculate_skin_type(answers: dict[str, int]) -> dict`:
+- [x] **F2-G1-1** `QUESTIONS` sabiti (10 soru, 3–4 seçenek): yıkama sonrası gerginlik, öğlen parlaklık, gözenek görünümü, yeni ürüne tepki, güneşte kızarma, pullanma, T bölgesi, yanaklar, ürün tutunması, mevsim geçişi. Her seçenek `{"kuru", "yagli", "hassas"}` puanları (0–2) taşır.
+- [x] **F2-G1-2** `calculate_skin_type(answers: dict[str, int]) -> dict`:
   - `kuru >= 8` ve `yagli >= 8` ve `abs(kuru - yagli) <= 2` → `karma`
   - `kuru < 6` ve `yagli < 6` → `normal`
   - Aksi halde yüksek olan (`kuru` veya `yagli`) + `hassas >= 8` ise `sensitive=True` (“hassasiyet eğilimi”).
-- [ ] **F2-G1-3** Her cilt tipi için tıbbi olmayan 2 cümlelik açıklama ve 3 genel bakım ipucu sözlüğü + `tests/test_quiz.py` (≥ 6 test).
+- [x] **F2-G1-3** Her cilt tipi için tıbbi olmayan 2 cümlelik açıklama ve 3 genel bakım ipucu sözlüğü + `tests/test_quiz.py` (≥ 6 test).
 - **Test:** `pytest -q tests/test_quiz.py` yeşil.
 
 ## Gün 2 – Cilt Profili Mantığı
 Dosyalar: `core/profile.py`, `tests/test_profile.py`
-- [ ] **F2-G2-1** Beyaz listeler: `AGE_RANGES`, `SENSITIVITY_LEVELS` (`düşük`, `orta`, `yüksek`), `COMMON_ALLERGIES` (`parfüm`, `alkol denat.`, `mentol`, `esansiyel yağlar`, `sülfat`), `CONCERNS` (`nem desteği`, `ton eşitsizliği`, `akne eğilimi`, `ince çizgi`, `gözenek görünümü`), `BUDGETS` (`düşük`, `orta`, `yüksek`).
-- [ ] **F2-G2-2** `save_profile(user_id, data)` ve `get_profile(user_id)` (parametreli SQL, `WHERE user_id = ?`). Ek alerji serbest metni ≤ 60 karakter temizlenir.
-- [ ] **F2-G2-3** `save_quiz_result(user_id, answers, result)` ve `get_latest_quiz(user_id)` fonksiyonları.
+- [x] **F2-G2-1** Beyaz listeler: `AGE_RANGES`, `SENSITIVITY_LEVELS` (`düşük`, `orta`, `yüksek`), `COMMON_ALLERGIES` (`parfüm`, `alkol denat.`, `mentol`, `esansiyel yağlar`, `sülfat`), `CONCERNS` (`nem desteği`, `ton eşitsizliği`, `akne eğilimi`, `ince çizgi`, `gözenek görünümü`), `BUDGETS` (`düşük`, `orta`, `yüksek`).
+- [x] **F2-G2-2** `save_profile(user_id, data)` ve `get_profile(user_id)` (parametreli SQL, `WHERE user_id = ?`). Ek alerji serbest metni ≤ 60 karakter temizlenir.
+- [x] **F2-G2-3** `save_quiz_result(user_id, answers, result)` ve `get_latest_quiz(user_id)` fonksiyonları.
 - **Test:** `pytest -q tests/test_profile.py` yeşil; iki kullanıcının profili birbirine karışmaz.
 
 ## Gün 3 – Cilt Profili Oluşturma Ekranı
