@@ -14,6 +14,7 @@
 - AI: tek sarmalayıcı `core/ai_client.py`; model adı `.env`’den
 - Veriler: ürünler “örnek/jenerik”, gerçek marka iddiası yok
 - Üyelik/Kota: Ücretsiz vs Premium kota ayrımı `users.plan` üzerinden yönetilir
+- Git: Her gün/görev sonunda uygun branch üzerinde otomatik commit atılır
 
 ## Açık sorunlar
 - (yok)
