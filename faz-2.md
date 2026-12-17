@@ -23,10 +23,10 @@ Dosyalar: `core/profile.py`, `tests/test_profile.py`
 
 ## Gün 3 – Cilt Profili Oluşturma Ekranı
 Dosya: `pages/1_Cilt_Profili.py`
-- [ ] **F2-G3-1** İlk satırda `require_login()`, `page_header("Cilt Profili", "Cildini tanıyalım; öneriler buna göre şekillenir")`, `disclaimer()`.
-- [ ] **F2-G3-2** İki sekme: **1) Cilt Profilim** (yaş aralığı, hassasiyet, alerjiler, hedefler, bütçe formu + kayıtlı cilt tipi rozeti) ve **2) Cilt Tipi Testi** (10 soru, `index=None`, ilerleme sayacı “Cevaplanan: X/10”).
-- [ ] **F2-G3-3** Eksik soru bırakılırsa uyarı verilir ve işaretlenen cevaplar korunur; tamamlanınca sonuç kartı (“Büyük olasılıkla: ...”) ve sonraki adım düğmesi (“Fotoğraf Analizi veya Ürün Analizine Geç”) gösterilir.
-- [ ] **F2-G3-4** `app.py` ana paneline Cilt Profili özet kartını bağla + `/gun-bitir` ile commit.
+- [x] **F2-G3-1** İlk satırda `require_login()`, `page_header("Cilt Profili", "Cildini tanıyalım; öneriler buna göre şekillenir")`, `disclaimer()`.
+- [x] **F2-G3-2** İki sekme: **1) Cilt Profilim** (yaş aralığı, hassasiyet, alerjiler, hedefler, bütçe formu + kayıtlı cilt tipi rozeti) ve **2) Cilt Tipi Testi** (10 soru, `index=None`, ilerleme sayacı “Cevaplanan: X/10”).
+- [x] **F2-G3-3** Eksik soru bırakılırsa uyarı verilir ve işaretlenen cevaplar korunur; tamamlanınca sonuç kartı (“Büyük olasılıkla: ...”) ve sonraki adım düğmesi (“Fotoğraf Analizi veya Ürün Analizine Geç”) gösterilir.
+- [x] **F2-G3-4** `app.py` ana paneline Cilt Profili özet kartını bağla + `/gun-bitir` ile commit.
 - **Test:** Test çöz → sonuç kaydedilir → Cilt Profili sekmesinde aktif cilt tipi görünür.
 
 ## İlke Kapıları

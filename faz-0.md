@@ -1,4 +1,4 @@
-# FAZ 0 – Hazırlık, Açılış İskeleti ve Güvenlik Temeli
+*# FAZ 0 – Hazırlık, Açılış İskeleti ve Güvenlik Temeli
 
 **Amaç:** Çalışma ortamını kurmak, açılış ekranı iskeletini ve güvenlik/test altyapısını oluşturmak.
 **Önkoşul:** Yok · **Çıktı:** `streamlit run app.py` açılış ekranını gösterir, `pytest` ve `ruff` çalışır, ilk güvenli commit atılır.

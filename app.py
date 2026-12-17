@@ -6,6 +6,7 @@ import streamlit as st
 
 from core.auth import login, register
 from core.database import init_db
+from core.profile import get_latest_quiz, get_profile
 from core.security import MAX_EMAIL_LEN, MAX_NAME_LEN, MAX_PASSWORD_BYTES
 from core.ui import logout, page_header
 
@@ -156,8 +157,53 @@ def _render_auth_tabs() -> None:
             st.error(result.message)
 
 
+def _render_profile_summary_card(user_id: int) -> None:
+    """Ana panelde kullanıcının kayıtlı cilt profili ve test özetini gösterir."""
+    profile = get_profile(user_id)
+    latest_quiz = get_latest_quiz(user_id)
+
+    with st.container(border=True):
+        st.markdown("### 🧪 Cilt Profili Özeti")
+        if latest_quiz is not None:
+            badge_icon = "🟠" if latest_quiz.get("sensitive") else "🟢"
+            st.markdown(
+                f"**Aktif Cilt Tipi:** {badge_icon} Büyük olasılıkla {latest_quiz['label']}"
+            )
+        else:
+            st.caption(
+                "Cilt tipi testi henüz çözülmedi. 10 soruluk testi çözerek "
+                "cilt tipinizi belirleyebilirsiniz."
+            )
+
+        if profile is not None:
+            age_text = profile.get("age_range") or "Belirtilmedi"
+            sens_text = profile.get("sensitivity") or "Belirtilmedi"
+            budget_text = profile.get("budget") or "Belirtilmedi"
+            concerns_list = profile.get("concerns") or []
+            concerns_text = (
+                ", ".join(concerns_list) if concerns_list else "Belirtilmedi"
+            )
+            allergies_list = profile.get("all_allergies") or []
+            allergies_text = (
+                ", ".join(allergies_list) if allergies_list else "Belirtilmedi"
+            )
+            st.caption(
+                f"Yaş: {age_text} · Hassasiyet: {sens_text} · Bütçe: {budget_text}"
+            )
+            st.caption(f"Hedefler: {concerns_text} · Kaçınılanlar: {allergies_text}")
+        else:
+            st.caption("Kişisel cilt profili tercihleri henüz kaydedilmedi.")
+
+        st.page_link(
+            "pages/1_Cilt_Profili.py",
+            label="Cilt Profili ve Testi Aç",
+            icon="🧪",
+            use_container_width=True,
+        )
+
+
 def _render_authenticated_home(user: dict[str, Any]) -> None:
-    """Giriş yapmış kullanıcıya karşılama kartını, modül rehberini ve çıkış düğmesini çizer."""
+    """Giriş yapmış kullanıcıya karşılama kartını, profil özetini ve modül rehberini çizer."""
     plan_badge = (
         "⭐ Premium Plan" if user.get("plan") == "premium" else "🌱 Ücretsiz Plan"
     )
@@ -172,6 +218,8 @@ def _render_authenticated_home(user: dict[str, Any]) -> None:
         if st.button("🚪 Çıkış Yap", use_container_width=False):
             logout()
             st.rerun()
+
+    _render_profile_summary_card(int(user["id"]))
 
     st.divider()
     st.markdown("### Modül Rehberi")
