@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 9** (`faz-9.md`) — Faz 8 tamamlandı, Faz 9 Gün 1 sırada
-- Son tamamlanan madde: Faz 8 Gün 2 (`pages/6_Sohbet_Asistani.py` sohbet ekranı, `pages/3_Icerik_Analizi.py` sohbet bağlantısı; `tests/test_assistant.py` 8/8 geçti)
-- Bugünkü hedef: Faz 9 Gün 1 (`faz-9.md` incelenecek)
+- Aktif faz: **Faz 10** (`faz-10.md`) — Faz 9 tamamlandı, Faz 10 Gün 1 sırada
+- Son tamamlanan madde: Faz 9 Gün 3 (`pages/8_Premium_Uyelik.py`)
+- Bugünkü hedef: Faz 10 Gün 1 (`faz-10.md`)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)
