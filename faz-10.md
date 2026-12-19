@@ -18,10 +18,10 @@
 - **Test:** Tüm kontrol listeleri işaretli.
 
 ## Gün 3 – Dokümantasyon, Sunum ve Teslim Paketi
-- [ ] **F10-G3-1** Proje `README.md` güncelle: proje tanımı, 4 komutluk kurulum (`venv` → `pip install -r requirements.txt` → `.env` → `streamlit run app.py`), güvenlik ve tıbbi sınır uyarıları.
-- [ ] **F10-G3-2** Teknik rapor (4–6 sayfa): mimari diyagram, 9 tabloluk veritabanı şeması, 4 ilke uygulaması, test/performans sonuçları, CosIng/SCCS kaynakçası ve gelecek planı.
-- [ ] **F10-G3-3** 10–12 slaytlık sunum + 5 dakikalık canlı demo senaryosu ve yedek demo videosu kaydı.
-- [ ] **F10-G3-4** Temiz klasörde sıfırdan kurulum provası yap ve `.env`, `venv/`, `data/dermal.db` **hariç** final teslim arşivini oluştur.
+- [x] **F10-G3-1** Proje `README.md` güncelle: proje tanımı, 4 komutluk kurulum (`venv` → `pip install -r requirements.txt` → `.env` → `streamlit run app.py`), güvenlik ve tıbbi sınır uyarıları.
+- [x] **F10-G3-2** Teknik rapor (4–6 sayfa): mimari diyagram, 9 tabloluk veritabanı şeması, 4 ilke uygulaması, test/performans sonuçları, CosIng/SCCS kaynakçası ve gelecek planı.
+- [x] **F10-G3-3** 10–12 slaytlık sunum + 5 dakikalık canlı demo senaryosu ve yedek demo videosu kaydı.
+- [x] **F10-G3-4** Temiz klasörde sıfırdan kurulum provası yap ve `.env`, `venv/`, `data/dermal.db` **hariç** final teslim arşivini oluştur.
 
 ## Nihai İlke Kapıları
 - **Güvenlik:** sır geçmişi temiz · EXIF/disk güvenliği doğrulandı · tıbbi teşhis yasağı aktif
