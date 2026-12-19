@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 3** (`faz-3.md`) — Gün 3 tamamlandı (Faz 3 bitti)
-- Son tamamlanan madde: F3-G3-1..4 (`pages/2_Fotograf_Analizi.py`, `tests/test_photo_page.py`, 63/63 test yeşil)
-- Bugünkü hedef: Faz 4 Gün 1 (`faz-4.md` – Ürün İçerik / INCI Analizi)
+- Aktif faz: **Faz 10 Tamamlandı** (`faz-10.md`) — Tüm 11 faz (Faz 0 – Faz 10) tamamlandı
+- Son tamamlanan madde: Faz 10 Gün 3 (`README.md`, `docs/teknik_rapor.md`, `docs/sunum.md`, `docs/demo_senaryosu.md`, temiz kurulum provası + `dermal-final-teslim.zip`)
+- Bugünkü hedef: Proje teslim edildi (yedek demo videosu kaydı sunum öncesi kullanıcı tarafından alınabilir)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)

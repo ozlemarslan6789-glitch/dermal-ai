@@ -30,7 +30,7 @@ PHOTO_TIPS: tuple[str, ...] = (
 )
 
 CONTENT_ANALYSIS_PAGE = Path("pages/3_Icerik_Analizi.py")
-ROUTINE_PAGE = Path("pages/4_Rutin_Olustur.py")
+ROUTINE_PAGE = Path("pages/4_Bakim_Rutini.py")
 
 
 def build_profile_summary(

@@ -1,0 +1,352 @@
+[
+  {
+    "id": "prd-01",
+    "name": "Örnek Nazik Köpük Temizleyici A",
+    "category": "temizleyici",
+    "skin_types": ["karma", "yağlı", "normal"],
+    "concerns": ["gözenek görünümü", "akne eğilimi"],
+    "ingredients": ["aqua", "cocamidopropyl betaine", "glycerin", "niacinamide", "panthenol", "phenoxyethanol"],
+    "price_band": "düşük",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-02",
+    "name": "Örnek Yatıştırıcı Krem Temizleyici B",
+    "category": "temizleyici",
+    "skin_types": ["kuru", "hassas", "normal"],
+    "concerns": ["nem desteği"],
+    "ingredients": ["aqua", "glycerin", "panthenol", "ceramide np", "allantoin", "ethylhexylglycerin"],
+    "price_band": "orta",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-03",
+    "name": "Örnek Salisilik Arındırıcı Jel C",
+    "category": "temizleyici",
+    "skin_types": ["yağlı", "karma"],
+    "concerns": ["akne eğilimi", "gözenek görünümü"],
+    "ingredients": ["aqua", "cocamidopropyl betaine", "salicylic acid", "glycerin", "green tea extract", "phenoxyethanol"],
+    "price_band": "orta",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-04",
+    "name": "Örnek Bariyer Dostu Süt Temizleyici D",
+    "category": "temizleyici",
+    "skin_types": ["kuru", "hassas"],
+    "concerns": ["nem desteği", "ince çizgi"],
+    "ingredients": ["aqua", "squalane", "glycerin", "shea butter", "bisabolol", "xanthan gum"],
+    "price_band": "yüksek",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-05",
+    "name": "Örnek Ferahlatıcı Günlük Jel Temizleyici E",
+    "category": "temizleyici",
+    "skin_types": ["normal", "karma"],
+    "concerns": ["ton eşitsizliği", "gözenek görünümü"],
+    "ingredients": ["aqua", "cocamidopropyl betaine", "glycerin", "centella asiatica", "fragrance/parfum", "citric acid"],
+    "price_band": "düşük",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-06",
+    "name": "Örnek Yoğun Arındırıcı Köpük F",
+    "category": "temizleyici",
+    "skin_types": ["yağlı"],
+    "concerns": ["akne eğilimi", "gözenek görünümü"],
+    "ingredients": ["aqua", "sodium lauryl sulfate", "salicylic acid", "menthol", "glycerin", "phenoxyethanol"],
+    "price_band": "düşük",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-07",
+    "name": "Örnek Minimalist Hassas Jel Temizleyici G",
+    "category": "temizleyici",
+    "skin_types": ["hassas", "normal", "karma", "kuru"],
+    "concerns": ["nem desteği"],
+    "ingredients": ["aqua", "glycerin", "panthenol", "allantoin", "centella asiatica", "ethylhexylglycerin"],
+    "price_band": "orta",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-08",
+    "name": "Örnek Nemlendirici Hyaluronik Tonik A",
+    "category": "tonik",
+    "skin_types": ["kuru", "normal", "hassas"],
+    "concerns": ["nem desteği", "ince çizgi"],
+    "ingredients": ["aqua", "glycerin", "hyaluronic acid", "panthenol", "allantoin", "phenoxyethanol"],
+    "price_band": "düşük",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-09",
+    "name": "Örnek Gözenek Dengeleyici BHA Tonik B",
+    "category": "tonik",
+    "skin_types": ["yağlı", "karma"],
+    "concerns": ["gözenek görünümü", "akne eğilimi"],
+    "ingredients": ["aqua", "salicylic acid", "niacinamide", "green tea extract", "glycerin", "ethylhexylglycerin"],
+    "price_band": "orta",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-10",
+    "name": "Örnek Aydınlatıcı Glikolik Asit Tonik C",
+    "category": "tonik",
+    "skin_types": ["normal", "karma", "yağlı"],
+    "concerns": ["ton eşitsizliği", "gözenek görünümü", "ince çizgi"],
+    "ingredients": ["aqua", "glycolic acid", "glycerin", "panthenol", "citric acid", "phenoxyethanol"],
+    "price_band": "orta",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-11",
+    "name": "Örnek Yatıştırıcı Centella Tonik D",
+    "category": "tonik",
+    "skin_types": ["hassas", "kuru", "karma"],
+    "concerns": ["nem desteği"],
+    "ingredients": ["aqua", "centella asiatica", "bisabolol", "glycerin", "panthenol", "ethylhexylglycerin"],
+    "price_band": "orta",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-12",
+    "name": "Örnek Fermente Esans Tonik E",
+    "category": "tonik",
+    "skin_types": ["normal", "kuru", "karma"],
+    "concerns": ["ton eşitsizliği", "nem desteği", "ince çizgi"],
+    "ingredients": ["aqua", "galactomyces", "niacinamide", "glycerin", "hyaluronic acid", "phenoxyethanol"],
+    "price_band": "yüksek",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-13",
+    "name": "Örnek Sıkılaştırıcı Naneli Tonik F",
+    "category": "tonik",
+    "skin_types": ["yağlı"],
+    "concerns": ["gözenek görünümü"],
+    "ingredients": ["aqua", "alcohol denat.", "menthol", "salicylic acid", "fragrance/parfum", "glycerin"],
+    "price_band": "düşük",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-14",
+    "name": "Örnek Nazik Laktik Asit Tonik G",
+    "category": "tonik",
+    "skin_types": ["kuru", "normal", "karma"],
+    "concerns": ["ton eşitsizliği", "ince çizgi", "nem desteği"],
+    "ingredients": ["aqua", "lactic acid", "glycerin", "urea", "allantoin", "ethylhexylglycerin"],
+    "price_band": "yüksek",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-15",
+    "name": "Örnek Niacinamide Denge Serumu A",
+    "category": "serum",
+    "skin_types": ["yağlı", "karma", "normal"],
+    "concerns": ["gözenek görünümü", "ton eşitsizliği", "akne eğilimi"],
+    "ingredients": ["aqua", "niacinamide", "glycerin", "panthenol", "xanthan gum", "phenoxyethanol"],
+    "price_band": "düşük",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-16",
+    "name": "Örnek Yoğun Hyaluronik Nem Serumu B",
+    "category": "serum",
+    "skin_types": ["kuru", "normal", "hassas", "karma"],
+    "concerns": ["nem desteği", "ince çizgi"],
+    "ingredients": ["aqua", "hyaluronic acid", "glycerin", "panthenol", "allantoin", "ethylhexylglycerin"],
+    "price_band": "orta",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-17",
+    "name": "Örnek Aydınlatıcı C Vitamini Serumu C",
+    "category": "serum",
+    "skin_types": ["normal", "karma", "kuru"],
+    "concerns": ["ton eşitsizliği", "ince çizgi"],
+    "ingredients": ["aqua", "ascorbic acid", "tocopherol", "glycerin", "citric acid", "phenoxyethanol"],
+    "price_band": "yüksek",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-18",
+    "name": "Örnek Gece Yenileyici Retinol Serumu D",
+    "category": "serum",
+    "skin_types": ["normal", "karma", "yağlı"],
+    "concerns": ["ince çizgi", "ton eşitsizliği", "gözenek görünümü"],
+    "ingredients": ["aqua", "retinol", "squalane", "tocopherol", "glycerin", "phenoxyethanol"],
+    "price_band": "yüksek",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-19",
+    "name": "Örnek Azelaik Ton Dengeleyici Serum E",
+    "category": "serum",
+    "skin_types": ["hassas", "karma", "yağlı"],
+    "concerns": ["ton eşitsizliği", "akne eğilimi"],
+    "ingredients": ["aqua", "azelaic acid", "niacinamide", "centella asiatica", "glycerin", "ethylhexylglycerin"],
+    "price_band": "orta",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-20",
+    "name": "Örnek Kafeinli Canlandırıcı Serum F",
+    "category": "serum",
+    "skin_types": ["normal", "karma", "yağlı"],
+    "concerns": ["ton eşitsizliği", "ince çizgi"],
+    "ingredients": ["aqua", "caffeine", "green tea extract", "glycerin", "limonene", "xanthan gum"],
+    "price_band": "düşük",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-21",
+    "name": "Örnek Salisilik Leke ve Gözenek Serumu G",
+    "category": "serum",
+    "skin_types": ["yağlı", "karma"],
+    "concerns": ["akne eğilimi", "gözenek görünümü"],
+    "ingredients": ["aqua", "salicylic acid", "niacinamide", "green tea extract", "xanthan gum", "phenoxyethanol"],
+    "price_band": "orta",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-22",
+    "name": "Örnek Bariyer Onarıcı Nemlendirici A",
+    "category": "nemlendirici",
+    "skin_types": ["kuru", "hassas", "normal"],
+    "concerns": ["nem desteği", "ince çizgi"],
+    "ingredients": ["aqua", "ceramide np", "glycerin", "squalane", "panthenol", "ethylhexylglycerin"],
+    "price_band": "orta",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-23",
+    "name": "Örnek Hafif Su Bazlı Jel Nemlendirici B",
+    "category": "nemlendirici",
+    "skin_types": ["yağlı", "karma"],
+    "concerns": ["nem desteği", "gözenek görünümü"],
+    "ingredients": ["aqua", "glycerin", "hyaluronic acid", "niacinamide", "centella asiatica", "phenoxyethanol"],
+    "price_band": "düşük",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-24",
+    "name": "Örnek Yoğun Shea Besleyici Krem C",
+    "category": "nemlendirici",
+    "skin_types": ["kuru"],
+    "concerns": ["nem desteği", "ince çizgi"],
+    "ingredients": ["aqua", "shea butter", "glycerin", "urea", "tocopherol", "phenoxyethanol"],
+    "price_band": "düşük",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-25",
+    "name": "Örnek Yatıştırıcı Cica Krem D",
+    "category": "nemlendirici",
+    "skin_types": ["hassas", "kuru", "karma"],
+    "concerns": ["nem desteği"],
+    "ingredients": ["aqua", "centella asiatica", "panthenol", "bisabolol", "squalane", "allantoin"],
+    "price_band": "yüksek",
+    "usage_time": "her ikisi"
+  },
+  {
+    "id": "prd-26",
+    "name": "Örnek Dengeleyici Matlaştırıcı Losyon E",
+    "category": "nemlendirici",
+    "skin_types": ["yağlı", "karma"],
+    "concerns": ["gözenek görünümü", "akne eğilimi", "nem desteği"],
+    "ingredients": ["aqua", "dimethicone", "niacinamide", "glycerin", "salicylic acid", "phenoxyethanol"],
+    "price_band": "orta",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-27",
+    "name": "Örnek Aromatik Günlük Nemlendirici F",
+    "category": "nemlendirici",
+    "skin_types": ["normal", "kuru"],
+    "concerns": ["nem desteği"],
+    "ingredients": ["aqua", "glycerin", "shea butter", "essential oils", "linalool", "phenoxyethanol"],
+    "price_band": "orta",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-28",
+    "name": "Örnek Yoğun Koruyucu Gece Merhemi G",
+    "category": "nemlendirici",
+    "skin_types": ["kuru"],
+    "concerns": ["nem desteği"],
+    "ingredients": ["petrolatum", "mineral oil", "glycerin", "panthenol", "ceramide np", "tocopherol"],
+    "price_band": "düşük",
+    "usage_time": "akşam"
+  },
+  {
+    "id": "prd-29",
+    "name": "Örnek Mineral Çinko Güneş Koruyucu A",
+    "category": "güneş koruyucu",
+    "skin_types": ["hassas", "kuru", "normal"],
+    "concerns": ["nem desteği", "ton eşitsizliği"],
+    "ingredients": ["aqua", "zinc oxide", "glycerin", "squalane", "bisabolol", "tocopherol"],
+    "price_band": "orta",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-30",
+    "name": "Örnek Yağsız Mat Güneş Koruyucu B",
+    "category": "güneş koruyucu",
+    "skin_types": ["yağlı", "karma"],
+    "concerns": ["gözenek görünümü", "akne eğilimi"],
+    "ingredients": ["aqua", "zinc oxide", "niacinamide", "dimethicone", "green tea extract", "phenoxyethanol"],
+    "price_band": "orta",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-31",
+    "name": "Örnek Nemlendirici Günlük Güneş Kremi C",
+    "category": "güneş koruyucu",
+    "skin_types": ["kuru", "normal"],
+    "concerns": ["nem desteği", "ince çizgi"],
+    "ingredients": ["aqua", "titanium dioxide", "hyaluronic acid", "glycerin", "ceramide np", "ethylhexylglycerin"],
+    "price_band": "yüksek",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-32",
+    "name": "Örnek Hafif Akışkan Güneş Losyonu D",
+    "category": "güneş koruyucu",
+    "skin_types": ["normal", "karma", "yağlı"],
+    "concerns": ["ton eşitsizliği"],
+    "ingredients": ["aqua", "titanium dioxide", "glycerin", "alcohol denat.", "fragrance/parfum", "tocopherol"],
+    "price_band": "düşük",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-33",
+    "name": "Örnek Hassas Bebek ve Yetişkin Mineral SPF E",
+    "category": "güneş koruyucu",
+    "skin_types": ["hassas", "kuru", "normal", "karma"],
+    "concerns": ["nem desteği"],
+    "ingredients": ["aqua", "zinc oxide", "titanium dioxide", "panthenol", "allantoin", "glycerin"],
+    "price_band": "düşük",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-34",
+    "name": "Örnek Antioksidan Destekli Güneş Kremi F",
+    "category": "güneş koruyucu",
+    "skin_types": ["normal", "kuru", "karma"],
+    "concerns": ["ince çizgi", "ton eşitsizliği"],
+    "ingredients": ["aqua", "zinc oxide", "tocopherol", "niacinamide", "squalane", "ethylhexylglycerin"],
+    "price_band": "yüksek",
+    "usage_time": "sabah"
+  },
+  {
+    "id": "prd-35",
+    "name": "Örnek Yatıştırıcı Centella Güneş Jeli G",
+    "category": "güneş koruyucu",
+    "skin_types": ["hassas", "karma", "yağlı"],
+    "concerns": ["nem desteği", "akne eğilimi"],
+    "ingredients": ["aqua", "zinc oxide", "centella asiatica", "glycerin", "panthenol", "xanthan gum"],
+    "price_band": "orta",
+    "usage_time": "sabah"
+  }
+]

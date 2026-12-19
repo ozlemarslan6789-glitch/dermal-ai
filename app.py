@@ -7,6 +7,7 @@ import streamlit as st
 from core.auth import login, register
 from core.database import init_db
 from core.profile import get_latest_quiz, get_profile
+from core.routine import get_user_routines
 from core.security import MAX_EMAIL_LEN, MAX_NAME_LEN, MAX_PASSWORD_BYTES
 from core.ui import logout, page_header
 
@@ -202,6 +203,39 @@ def _render_profile_summary_card(user_id: int) -> None:
         )
 
 
+def _render_routine_summary_card(user_id: int) -> None:
+    """Ana panelde kullanıcının kayıtlı sabah ve akşam bakım rutini özetini gösterir."""
+    routines = get_user_routines(user_id)
+    morning_steps = routines.get("sabah") or []
+    evening_steps = routines.get("akşam") or []
+
+    with st.container(border=True):
+        st.markdown("### 🗓️ Aktif Bakım Rutini")
+        if morning_steps or evening_steps:
+            if morning_steps:
+                morning_titles = " → ".join(
+                    str(step.get("title", "")) for step in morning_steps if step.get("title")
+                )
+                st.markdown(f"**☀️ Sabah ({len(morning_steps)} adım):** {morning_titles}")
+            if evening_steps:
+                evening_titles = " → ".join(
+                    str(step.get("title", "")) for step in evening_steps if step.get("title")
+                )
+                st.markdown(f"**🌙 Akşam ({len(evening_steps)} adım):** {evening_titles}")
+        else:
+            st.caption(
+                "Henüz kayıtlı bir sabah veya akşam bakım rutininiz yok. "
+                "Profilinize göre tek tıkla rutin oluşturabilirsiniz."
+            )
+
+        st.page_link(
+            "pages/4_Bakim_Rutini.py",
+            label="Bakım Rutinini Aç",
+            icon="🗓️",
+            use_container_width=True,
+        )
+
+
 def _render_authenticated_home(user: dict[str, Any]) -> None:
     """Giriş yapmış kullanıcıya karşılama kartını, profil özetini ve modül rehberini çizer."""
     plan_badge = (
@@ -220,6 +254,7 @@ def _render_authenticated_home(user: dict[str, Any]) -> None:
             st.rerun()
 
     _render_profile_summary_card(int(user["id"]))
+    _render_routine_summary_card(int(user["id"]))
 
     st.divider()
     st.markdown("### Modül Rehberi")

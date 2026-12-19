@@ -1,9 +1,8 @@
 """DERMAL yapay zekâ istemci sarmalayıcısı (tek giriş noktası)."""
 
 import base64
-from typing import Any, Callable
-
-import anthropic
+from collections.abc import Callable
+from typing import Any
 
 from core.config import AI_MAX_TOKENS, AI_MODEL, AI_TIMEOUT, get_ai_api_key
 
@@ -12,11 +11,13 @@ class AIUnavailable(RuntimeError):
     """Teknik detayları gizleyen genel yapay zekâ erişim hatası."""
 
 
-def _build_client() -> anthropic.Anthropic:
+def _build_client() -> Any:
     """Ortamdan API anahtarını okuyarak Anthropic istemcisi oluşturur."""
     api_key = get_ai_api_key()
     if not api_key:
         raise AIUnavailable("Yapay zekâ servisi şu anda kullanılamıyor.")
+    import anthropic  # İlk açılış hızını korumak için yalnızca gerektiğinde yüklenir
+
     return anthropic.Anthropic(
         api_key=api_key,
         timeout=float(AI_TIMEOUT),
@@ -45,6 +46,8 @@ def _extract_response_text(response: Any) -> str:
 
 def _call_with_retry(request_fn: Callable[[], Any]) -> str:
     """İsteği en fazla 1 kez yeniden dener; teknik hata ayrıntılarını gizler."""
+    import anthropic
+
     for attempt in range(2):
         try:
             response = request_fn()
