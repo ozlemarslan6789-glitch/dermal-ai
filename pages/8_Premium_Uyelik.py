@@ -80,16 +80,15 @@ def _render_plan_cards(user_id: int, current_plan: str) -> None:
 
     col_free, col_premium = st.columns(2)
 
-    with col_free:
-        with st.container(border=True):
-            st.markdown(f"#### 🌱 {free_limits['label']}")
-            if current_plan == "free":
-                st.info("✅ Mevcut Planınız")
-            else:
-                st.caption("Temel başlangıç özellikleri")
+    with col_free, st.container(border=True):
+        st.markdown(f"#### 🌱 {free_limits['label']}")
+        if current_plan == "free":
+            st.info("✅ Mevcut Planınız")
+        else:
+            st.caption("Temel başlangıç özellikleri")
 
-            st.markdown(
-                f"""
+        st.markdown(
+            f"""
 - **Günlük AI Sohbet:** {free_limits['daily_chat_limit']} mesaj
 - **Haftalık Fotoğraf Analizi:** {free_limits['weekly_photo_limit']} analiz
 - **Cilt Testi & INCI Analizi:** Sınırsız
@@ -97,33 +96,32 @@ def _render_plan_cards(user_id: int, current_plan: str) -> None:
 - **Gelişmiş Değer Dışa Aktarımı:** Yok
 - **Yanıt Önceliği:** Standart
                 """.strip()
+        )
+        st.markdown("")
+        if current_plan == "free":
+            st.button(
+                "Aktif Planınız",
+                key="btn_free_active",
+                disabled=True,
+                use_container_width=True,
             )
-            st.markdown("")
-            if current_plan == "free":
-                st.button(
-                    "Aktif Planınız",
-                    key="btn_free_active",
-                    disabled=True,
-                    use_container_width=True,
-                )
-            else:
-                if st.button(
-                    "Ücretsiz Plana Geç (Demo)",
-                    key="btn_switch_to_free",
-                    use_container_width=True,
-                ):
-                    _switch_plan(user_id, "free")
+        else:
+            if st.button(
+                "Ücretsiz Plana Geç (Demo)",
+                key="btn_switch_to_free",
+                use_container_width=True,
+            ):
+                _switch_plan(user_id, "free")
 
-    with col_premium:
-        with st.container(border=True):
-            st.markdown(f"#### 👑 {premium_limits['label']}")
-            if current_plan == "premium":
-                st.success("✅ Mevcut Planınız")
-            else:
-                st.caption("Genişletilmiş yapay zekâ ve dışa aktarım kotaları")
+    with col_premium, st.container(border=True):
+        st.markdown(f"#### 👑 {premium_limits['label']}")
+        if current_plan == "premium":
+            st.success("✅ Mevcut Planınız")
+        else:
+            st.caption("Genişletilmiş yapay zekâ ve dışa aktarım kotaları")
 
-            st.markdown(
-                f"""
+        st.markdown(
+            f"""
 - **Günlük AI Sohbet:** {premium_limits['daily_chat_limit']} mesaj
 - **Haftalık Fotoğraf Analizi:** Sınırsız
 - **Cilt Testi & INCI Analizi:** Sınırsız
@@ -131,23 +129,23 @@ def _render_plan_cards(user_id: int, current_plan: str) -> None:
 - **Gelişmiş Değer Dışa Aktarımı:** Var
 - **Yanıt Önceliği:** Öncelikli
                 """.strip()
+        )
+        st.markdown("")
+        if current_plan == "premium":
+            st.button(
+                "Aktif Planınız",
+                key="btn_premium_active",
+                disabled=True,
+                use_container_width=True,
             )
-            st.markdown("")
-            if current_plan == "premium":
-                st.button(
-                    "Aktif Planınız",
-                    key="btn_premium_active",
-                    disabled=True,
-                    use_container_width=True,
-                )
-            else:
-                if st.button(
-                    "DERMAL Premium'a Geç (Demo)",
-                    key="btn_switch_to_premium",
-                    type="primary",
-                    use_container_width=True,
-                ):
-                    _switch_plan(user_id, "premium")
+        else:
+            if st.button(
+                "DERMAL Premium'a Geç (Demo)",
+                key="btn_switch_to_premium",
+                type="primary",
+                use_container_width=True,
+            ):
+                _switch_plan(user_id, "premium")
 
 
 def _render_quota_table() -> None:

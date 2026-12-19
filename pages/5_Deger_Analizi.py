@@ -228,22 +228,20 @@ def _render_ingredient_charts(analytics: dict[str, Any]) -> None:
 
     if top_beneficial or top_risky:
         b_col, r_col = st.columns(2)
-        with b_col:
-            with st.container(border=True):
-                st.markdown("**✅ Sık Karşılaşılan Destekleyici Bileşenler**")
-                if not top_beneficial:
-                    st.caption("Henüz yeterli veri yok.")
-                else:
-                    for item in top_beneficial:
-                        st.markdown(f"- {item['name']} ({item['count']} kez)")
-        with r_col:
-            with st.container(border=True):
-                st.markdown("**⚠️ Dikkat Gerektirebilen Bileşenler**")
-                if not top_risky:
-                    st.caption("Analizlerinizde sık görülen riskli bileşen saptanmadı.")
-                else:
-                    for item in top_risky:
-                        st.markdown(f"- {item['name']} ({item['count']} kez)")
+        with b_col, st.container(border=True):
+            st.markdown("**✅ Sık Karşılaşılan Destekleyici Bileşenler**")
+            if not top_beneficial:
+                st.caption("Henüz yeterli veri yok.")
+            else:
+                for item in top_beneficial:
+                    st.markdown(f"- {item['name']} ({item['count']} kez)")
+        with r_col, st.container(border=True):
+            st.markdown("**⚠️ Dikkat Gerektirebilen Bileşenler**")
+            if not top_risky:
+                st.caption("Analizlerinizde sık görülen riskli bileşen saptanmadı.")
+            else:
+                for item in top_risky:
+                    st.markdown(f"- {item['name']} ({item['count']} kez)")
 
 
 def render_analytics_page() -> None:

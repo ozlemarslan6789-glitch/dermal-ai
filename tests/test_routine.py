@@ -98,7 +98,8 @@ def test_weekly_schedule_frequency_and_no_consecutive_actives():
         assert len(active_indices) == expected_count
 
         # Ardışık iki gece aktif olmamalı
-        for prev, curr in zip(active_indices, active_indices[1:]):
+        from itertools import pairwise
+        for prev, curr in pairwise(active_indices):
             assert curr - prev >= 2
 
         # Dinlenme gecelerinde güçlü aktif grubu bulunmamalı

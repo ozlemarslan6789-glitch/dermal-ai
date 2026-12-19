@@ -1,9 +1,9 @@
 """DERMAL INCI içerik listesi ayrıştırma, indeksleme ve uyum puanlama motoru."""
 
-from functools import lru_cache
 import json
-from pathlib import Path
 import re
+from functools import lru_cache
+from pathlib import Path
 from typing import Any
 
 from core.security import MAX_INCI_LEN, clean_text

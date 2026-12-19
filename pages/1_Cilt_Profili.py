@@ -172,7 +172,7 @@ def _count_answered_questions() -> int:
 def _render_next_step_actions() -> None:
     """Test tamamlandıktan sonra sonraki adım yönlendirme düğmelerini gösterir."""
     has_photo_page = Path("pages/2_Fotograf_Analizi.py").exists()
-    has_product_page = Path("pages/3_Urun_Analizi.py").exists()
+    has_product_page = Path("pages/3_Icerik_Analizi.py").exists()
 
     if has_photo_page or has_product_page:
         if has_photo_page:
@@ -184,7 +184,7 @@ def _render_next_step_actions() -> None:
             )
         if has_product_page:
             st.page_link(
-                "pages/3_Urun_Analizi.py",
+                "pages/3_Icerik_Analizi.py",
                 label="Ürün Analizine Geç",
                 icon="🧴",
                 use_container_width=True,

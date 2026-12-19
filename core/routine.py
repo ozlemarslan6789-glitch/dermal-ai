@@ -67,10 +67,7 @@ def _is_sensitive_profile(
         return True
     if _normalize_text(skin_type) == "hassas":
         return True
-    if isinstance(profile, dict):
-        if _normalize_text(profile.get("sensitivity")) == "yüksek":
-            return True
-    return False
+    return bool(isinstance(profile, dict) and _normalize_text(profile.get("sensitivity")) == "yüksek")
 
 
 def _is_dry_profile(profile: dict[str, Any] | None, skin_type: str | None) -> bool:
@@ -78,9 +75,7 @@ def _is_dry_profile(profile: dict[str, Any] | None, skin_type: str | None) -> bo
     norm_skin = _normalize_text(skin_type)
     if norm_skin == "kuru":
         return True
-    if isinstance(profile, dict) and _normalize_text(profile.get("skin_type")) == "kuru":
-        return True
-    return False
+    return bool(isinstance(profile, dict) and _normalize_text(profile.get("skin_type")) == "kuru")
 
 
 def _unwrap_product(item: dict[str, Any]) -> dict[str, Any] | None:

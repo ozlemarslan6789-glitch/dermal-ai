@@ -144,3 +144,76 @@ def test_user_isolation_prevents_cross_user_data_leakage(tmp_path: Path):
     assert user2["streak_days"] == 0
     assert user2["average_score"] == 40.0
     assert user2["hydration_avg"] == 2.0
+
+
+def test_progress_input_validations_and_date_formats(tmp_path: Path):
+    """Geçersiz user_id, dönem, tarih ve puan tipleri uygun hata fırlatmalıdır."""
+    from datetime import datetime
+
+    db_path = _setup_db(tmp_path)
+
+    with pytest.raises(ValueError):
+        log_routine_completion(0, "2026-12-19", "morning", True, db_path=db_path)
+
+    with pytest.raises(ValueError):
+        log_routine_completion(1, "2026-12-19", 123, True, db_path=db_path)  # type: ignore[arg-type]
+
+    with pytest.raises(ValueError):
+        log_routine_completion(1, "2026-12-19", "gece", True, db_path=db_path)
+
+    with pytest.raises(ValueError):
+        log_routine_completion(1, "19-12-2026", "morning", True, db_path=db_path)
+
+    with pytest.raises(ValueError):
+        log_routine_completion(1, 20261219, "morning", True, db_path=db_path)  # type: ignore[arg-type]
+
+    with pytest.raises(ValueError):
+        log_skin_checkin(1, skin_score=True, hydration_feel=3, sensitivity_feel=3, db_path=db_path)
+
+    # datetime ve string ISO tarihleri kabul edilmelidir
+    dt = datetime(2026, 12, 18, 10, 30)
+    log_routine_completion(1, dt, "akşam", True, db_path=db_path)
+    log_routine_completion(1, "2026-12-17", "morning", True, db_path=db_path)
+
+    # Bugün (19'u) tamamlanmamış olsa bile dün (18'i) ve 17'si tamamlandıysa seri=2 olmalı
+    analytics = get_value_analytics(1, reference_date=date(2026, 12, 19), db_path=db_path)
+    assert analytics["streak_days"] == 2
+
+    # Çok eski tarih referansıyla ne bugün ne dün tamamlanmışsa seri=0 olmalı
+    analytics_far = get_value_analytics(1, reference_date=date(2026, 12, 25), db_path=db_path)
+    assert analytics_far["streak_days"] == 0
+
+
+def test_feel_trend_and_risky_ingredient_summary(tmp_path: Path):
+    """Çoklu check-in eğilimleri ve riskli/bilinmeyen bileşen özetleri doğru hesaplanmalıdır."""
+    db_path = _setup_db(tmp_path)
+    today = date(2026, 12, 19)
+
+    # Nem artıyor (2 -> 4), hassasiyet azalıyor (4 -> 2)
+    log_skin_checkin(1, skin_score=3, hydration_feel=2, sensitivity_feel=4, db_path=db_path)
+    log_skin_checkin(1, skin_score=4, hydration_feel=4, sensitivity_feel=2, db_path=db_path)
+
+    conn = get_conn(db_path)
+    try:
+        with conn:
+            conn.execute(
+                """
+                INSERT INTO analyses (user_id, kind, input_summary, score, result)
+                VALUES (1, 'inci', '', 70, '{}'),
+                       (1, 'inci', 'INCI (3 bileşen): BilinmeyenBilesen, Fragrance, Alcohol Denat.', 55, '{}');
+                """
+            )
+    finally:
+        conn.close()
+
+    analytics = get_value_analytics(1, reference_date=today, db_path=db_path)
+    assert "artış" in analytics["feel_trend_summary"]
+    assert "azalma" in analytics["feel_trend_summary"]
+    assert isinstance(analytics["top_risky"], list)
+
+    # İkinci kullanıcıda nem azalıyor (4 -> 2), hassasiyet artıyor (2 -> 4)
+    log_skin_checkin(2, skin_score=4, hydration_feel=4, sensitivity_feel=2, db_path=db_path)
+    log_skin_checkin(2, skin_score=2, hydration_feel=2, sensitivity_feel=4, db_path=db_path)
+    analytics2 = get_value_analytics(2, reference_date=today, db_path=db_path)
+    assert "azalış" in analytics2["feel_trend_summary"]
+    assert "artış" in analytics2["feel_trend_summary"]

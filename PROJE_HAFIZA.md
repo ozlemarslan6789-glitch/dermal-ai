@@ -5,9 +5,9 @@
 **Yapı:** app.py · pages/ · core/ · data/ · tests/ (11 Fazlı Modüler Plan: faz-0.md .. faz-10.md)
 
 ## Durum
-- Aktif faz: **Faz 10** (`faz-10.md`) — Faz 9 tamamlandı, Faz 10 Gün 1 sırada
-- Son tamamlanan madde: Faz 9 Gün 3 (`pages/8_Premium_Uyelik.py`)
-- Bugünkü hedef: Faz 10 Gün 1 (`faz-10.md`)
+- Aktif faz: **Faz 10** (`faz-10.md`) — Faz 10 Gün 2 tamamlandı, Faz 10 Gün 3 sırada
+- Son tamamlanan madde: Faz 10 Gün 2 (Performans ölçümü + lazy import optimizasyonu, 3 UX pürüzü düzeltmesi, 380px/1280px ekran görüntüleri)
+- Bugünkü hedef: Faz 10 Gün 3 (`faz-10.md`)
 
 ## Karar defteri (kısa)
 - Parola: bcrypt, en fazla 72 bayt (bkz. 01-guvenlik.md)

@@ -69,8 +69,10 @@ def _process_question(user_id: int, question: str) -> None:
     if status == "red_flag":
         st.session_state["chat_notice"] = (
             "warning",
-            "Acil veya tıbbi değerlendirme gerektirebilecek bir ifade algılandığı için "
-            "yapay zekâ çağrılmadan dermatoloji yönlendirmesi yapıldı.",
+            (
+                "Acil veya tıbbi değerlendirme gerektirebilecek bir ifade algılandığı için "
+                "yapay zekâ çağrılmadan dermatoloji yönlendirmesi yapıldı."
+            ),
         )
     elif status == "offline":
         st.session_state["chat_notice"] = (
@@ -130,6 +132,8 @@ def render_chat_page() -> None:
         level, msg = notice
         if level == "warning":
             st.warning(msg, icon="⚠️")
+        elif level == "success":
+            st.success(msg, icon="✅")
         else:
             st.info(msg, icon="ℹ️")
 
@@ -147,7 +151,7 @@ def render_chat_page() -> None:
             use_container_width=True,
         ):
             clear_chat_history(user_id)
-            st.session_state.pop("chat_notice", None)
+            st.session_state["chat_notice"] = ("success", "Sohbet geçmişi temizlendi.")
             st.rerun()
 
     st.divider()

@@ -1,7 +1,7 @@
 """DERMAL kişiselleştirilmiş bakım ve örnek ürün öneri motoru."""
 
-from functools import lru_cache
 import json
+from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
