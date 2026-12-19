@@ -14,7 +14,8 @@ from core.ingredients import (
     load_ingredients_data,
     parse_inci_text,
 )
-from core.profile import get_profile
+from core.profile import get_latest_quiz, get_profile
+from core.recommender import load_products, recommend_products
 from core.security import MAX_INCI_LEN, clean_text
 from core.ui import page_header, require_login
 
@@ -40,12 +41,40 @@ RISK_BADGES: dict[str, str] = {
     "yüksek": "🔴 Yüksek",
 }
 
+RECOMMENDATION_CATEGORIES: tuple[str, ...] = (
+    "Tümü",
+    "Temizleyici",
+    "Serum",
+    "Nemlendirici",
+    "Güneş Koruyucu",
+)
+
+CATEGORY_BADGES: dict[str, str] = {
+    "temizleyici": "🧼 Temizleyici",
+    "tonik": "💧 Tonik",
+    "serum": "✨ Serum",
+    "nemlendirici": "🧴 Nemlendirici",
+    "güneş koruyucu": "☀️ Güneş Koruyucu",
+}
+
+BUDGET_BADGES: dict[str, str] = {
+    "düşük": "🟢 Düşük Bütçe",
+    "orta": "🟡 Orta Bütçe",
+    "yüksek": "🔵 Yüksek Bütçe",
+}
+
 
 @st.cache_data(show_spinner=False)
 def _get_cached_ingredient_index() -> dict[str, dict[str, Any]]:
     """Kozmetik bileşen sözlüğünü önbellekli olarak yükler ve O(1) indeks döner."""
     items = load_ingredients_data()
     return build_ingredient_index(items)
+
+
+@st.cache_data(show_spinner=False)
+def _get_cached_products() -> tuple[dict[str, Any], ...]:
+    """Örnek ürün kataloğunu önbellekli olarak yükler."""
+    return load_products()
 
 
 def _score_badge(score: int, label: str) -> tuple[str, str]:
@@ -298,18 +327,189 @@ def _render_recent_history(user_id: int) -> None:
             st.caption(f"Tarih: {item.get('created_at', '')}")
 
 
-def main() -> None:
-    """Ürün içerik (INCI) analizi sayfasını çalıştırır."""
-    init_db()
-    user = require_login()
-    user_id = int(user["id"])
+def _render_empty_quiz_state() -> None:
+    """Cilt testi tamamlanmadığında boş durum mesajı ve yönlendirme düğmesi gösterir."""
+    with st.container(border=True):
+        st.info(
+            "Kişiselleştirilmiş öneriler için önce Cilt Profili testini tamamlamalısın.",
+            icon="🧴",
+        )
+        if st.button(
+            "🧴 Cilt Profili Testine Git",
+            type="primary",
+            use_container_width=True,
+            key="go_to_skin_quiz_btn",
+        ):
+            st.switch_page("pages/1_Cilt_Profili.py")
 
-    page_header(
-        "Ürün İçerik Analizi",
-        "Ürün etiketindeki INCI listesini yapıştır, cildine uygunluğunu incele",
+
+def _add_to_routine_draft(product: dict[str, Any]) -> bool:
+    """Seçilen örnek ürünü oturumdaki bakım rutini taslağına ekler."""
+    draft = st.session_state.setdefault("routine_draft", [])
+    product_id = str(product.get("id", ""))
+    if any(str(item.get("id", "")) == product_id for item in draft):
+        return False
+
+    draft.append(
+        {
+            "id": product_id,
+            "name": str(product.get("name", "Örnek Ürün")),
+            "category": str(product.get("category", "")),
+            "usage_time": str(product.get("usage_time", "her ikisi")),
+            "price_band": str(product.get("price_band", "")),
+        }
+    )
+    return True
+
+
+def _render_routine_draft() -> None:
+    """Oturumdaki bakım rutini taslağını özet kart olarak gösterir."""
+    draft = st.session_state.get("routine_draft", [])
+    if not isinstance(draft, list) or not draft:
+        return
+
+    st.divider()
+    with st.container(border=True):
+        st.markdown(f"### 📋 Bakım Rutini Taslağım ({len(draft)} ürün)")
+        st.caption(
+            "Seçtiğiniz örnek ürünler geçici rutin taslağınıza eklendi. "
+            "Sabah/akşam rutin planlayıcısı sonraki fazda kalıcı hale getirilecektir."
+        )
+        for idx, item in enumerate(draft):
+            col_info, col_remove = st.columns([4, 1])
+            cat_key = str(item.get("category", "")).lower()
+            cat_badge = CATEGORY_BADGES.get(cat_key, cat_key.capitalize())
+            with col_info:
+                st.markdown(
+                    f"- **{item.get('name', '')}** · {cat_badge} · "
+                    f"Kullanım: `{item.get('usage_time', 'her ikisi')}`"
+                )
+            with col_remove:
+                if st.button(
+                    "Kaldır",
+                    key=f"remove_draft_{item.get('id', idx)}",
+                    use_container_width=True,
+                ):
+                    st.session_state["routine_draft"] = [
+                        d for d in draft if d.get("id") != item.get("id")
+                    ]
+                    st.rerun()
+
+
+def _render_recommendation_card(rec: dict[str, Any]) -> None:
+    """Tek bir kişiselleştirilmiş örnek ürün öneri kartını çizer."""
+    product = rec["product"]
+    product_id = str(product.get("id", ""))
+    product_name = str(product.get("name", "Örnek Ürün"))
+    cat_key = str(product.get("category", "")).lower()
+    cat_badge = CATEGORY_BADGES.get(cat_key, cat_key.capitalize())
+    budget_key = str(product.get("price_band", "")).lower()
+    budget_badge = BUDGET_BADGES.get(budget_key, budget_key.capitalize())
+    match_percent = int(rec.get("match_percent", 0))
+    top_ingredients = rec.get("top_ingredients", [])
+    reasons = rec.get("reasons", [])
+
+    draft = st.session_state.get("routine_draft", [])
+    in_draft = any(str(item.get("id", "")) == product_id for item in draft)
+
+    with st.container(border=True):
+        st.markdown(f"#### {product_name}")
+        st.markdown(
+            f"{cat_badge} &nbsp;·&nbsp; {budget_badge} &nbsp;·&nbsp; "
+            f"🎯 **%{match_percent} Uyum**"
+        )
+
+        if top_ingredients:
+            ing_text = ", ".join(top_ingredients[:3])
+            st.markdown(f"**Öne çıkan bileşenler:** {ing_text}")
+
+        st.caption("ℹ️ Örnek/bilgilendirme amaçlı ürün verisi")
+
+        with st.expander("Neden sana önerildi?"):
+            for reason in reasons:
+                st.markdown(f"- {reason}")
+
+        if in_draft:
+            st.button(
+                "✅ Bakım Rutini Taslağında",
+                key=f"in_routine_{product_id}",
+                disabled=True,
+                use_container_width=True,
+            )
+        else:
+            if st.button(
+                "➕ Bakım Rutinime Ekle",
+                key=f"add_routine_{product_id}",
+                use_container_width=True,
+            ):
+                _add_to_routine_draft(product)
+                st.success(f"'{product_name}' bakım rutini taslağına eklendi.", icon="✅")
+                st.rerun()
+
+
+def _render_recommendations_tab(
+    user_id: int,
+    profile: dict[str, Any] | None,
+) -> None:
+    """Kişiselleştirilmiş örnek ürün önerileri sekmesini çizer."""
+    try:
+        latest_quiz = get_latest_quiz(user_id)
+    except (sqlite3.Error, ValueError, OSError):
+        st.warning("Cilt profili test bilgisi şu anda yüklenemedi.", icon="⚠️")
+        return
+
+    if latest_quiz is None:
+        _render_empty_quiz_state()
+        return
+
+    quiz_label = str(latest_quiz.get("label", "Belirlenmedi"))
+    allergies = (profile or {}).get("allergies") or []
+    allergy_text = ", ".join(str(a) for a in allergies) if allergies else "Belirtilmedi"
+    st.caption(f"Cilt Profili: **{quiz_label}** · Bildirilen Alerjenler: **{allergy_text}**")
+
+    selected_category = st.selectbox(
+        "Kategori Filtresi",
+        options=RECOMMENDATION_CATEGORIES,
+        key="rec_category_filter",
     )
 
-    profile = get_profile(user_id)
+    try:
+        with st.spinner("Profilinize uygun örnek ürünler sıralanıyor..."):
+            products = _get_cached_products()
+            index = _get_cached_ingredient_index()
+            recommendations = recommend_products(
+                profile=profile,
+                skin_type=latest_quiz.get("skin_type"),
+                sensitive=bool(latest_quiz.get("sensitive", False)),
+                products=products,
+                ingredient_index=index,
+                limit=5,
+                category=selected_category,
+            )
+    except (ValueError, OSError):
+        st.error(
+            "Öneriler hesaplanırken beklenmeyen bir sorun oluştu. Lütfen tekrar deneyin.",
+            icon="⚠️",
+        )
+        return
+
+    if not recommendations:
+        st.info(
+            "Seçili kategoride profilinize ve alerji filtrelerinize uygun örnek ürün bulunamadı.",
+            icon="ℹ️",
+        )
+    else:
+        for rec in recommendations:
+            _render_recommendation_card(rec)
+
+    _render_routine_draft()
+
+
+def _render_inci_tab(
+    user_id: int,
+    profile: dict[str, Any] | None,
+) -> None:
+    """INCI içerik analizi ve geçmiş sekmesini çizer."""
     if "inci_input_text" not in st.session_state:
         st.session_state["inci_input_text"] = ""
 
@@ -371,6 +571,29 @@ def main() -> None:
         _render_unknown_section(last_analysis)
 
     _render_recent_history(user_id)
+
+
+def main() -> None:
+    """Ürün içerik (INCI) analizi ve kişiselleştirilmiş öneriler sayfasını çalıştırır."""
+    init_db()
+    user = require_login()
+    user_id = int(user["id"])
+
+    page_header(
+        "Ürün İçerik Analizi",
+        "INCI içeriklerini incele veya cilt profiline uygun örnek ürünleri keşfet",
+    )
+
+    profile = get_profile(user_id)
+    tab_inci, tab_recs = st.tabs(
+        ["🔬 INCI İçerik Analizi", "✨ Kişiselleştirilmiş Öneriler"]
+    )
+
+    with tab_inci:
+        _render_inci_tab(user_id, profile)
+
+    with tab_recs:
+        _render_recommendations_tab(user_id, profile)
 
 
 if __name__ == "__main__":
