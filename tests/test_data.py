@@ -81,3 +81,108 @@ def test_no_medical_claims_in_notes():
             assert word not in combined, (
                 f"Yasaklı tıbbi ifade '{word}' bulundu: {item['name']}"
             )
+
+
+PRODUCTS_PATH = Path(__file__).resolve().parent.parent / "data" / "products.json"
+PRODUCT_REQUIRED_KEYS = {
+    "id",
+    "name",
+    "category",
+    "skin_types",
+    "concerns",
+    "ingredients",
+    "price_band",
+    "usage_time",
+}
+ALLOWED_CATEGORIES = {"temizleyici", "tonik", "serum", "nemlendirici", "güneş koruyucu"}
+ALLOWED_SKIN_TYPES = {"kuru", "yağlı", "karma", "normal", "hassas"}
+ALLOWED_CONCERNS = {
+    "nem desteği",
+    "ton eşitsizliği",
+    "akne eğilimi",
+    "ince çizgi",
+    "gözenek görünümü",
+}
+ALLOWED_PRICE_BANDS = {"düşük", "orta", "yüksek"}
+ALLOWED_USAGE_TIMES = {"sabah", "akşam", "her ikisi"}
+
+
+def load_products():
+    """data/products.json dosyasını okur ve Python listesi döner."""
+    raw = PRODUCTS_PATH.read_text(encoding="utf-8")
+    return json.loads(raw)
+
+
+def test_products_json_valid_and_count():
+    """Ürün JSON geçerli olmalı ve en az 35 örnek ürün içermelidir."""
+    items = load_products()
+    assert isinstance(items, list)
+    assert len(items) == 35
+
+
+def test_products_required_fields_and_types():
+    """Her ürün zorunlu alanları doğru tiplerle ve benzersiz id/ad ile içermelidir."""
+    items = load_products()
+    seen_ids: set[str] = set()
+    seen_names: set[str] = set()
+
+    for item in items:
+        assert PRODUCT_REQUIRED_KEYS.issubset(item.keys()), f"Eksik alan: {item.get('id')}"
+        assert isinstance(item["id"], str) and item["id"].strip()
+        assert isinstance(item["name"], str) and item["name"].strip()
+        assert isinstance(item["category"], str)
+        assert isinstance(item["skin_types"], list) and len(item["skin_types"]) >= 1
+        assert isinstance(item["concerns"], list) and len(item["concerns"]) >= 1
+        assert isinstance(item["ingredients"], list) and len(item["ingredients"]) >= 1
+        assert isinstance(item["price_band"], str)
+        assert isinstance(item["usage_time"], str)
+
+        assert item["id"] not in seen_ids, f"Tekrarlanan ürün id: {item['id']}"
+        seen_ids.add(item["id"])
+        name_norm = item["name"].strip().lower()
+        assert name_norm not in seen_names, f"Tekrarlanan ürün adı: {item['name']}"
+        seen_names.add(name_norm)
+
+
+def test_products_allowed_values_and_coverage():
+    """Kategoriler, cilt tipleri, hedefler, bütçe ve kullanım zamanı geçerli olmalı ve tümünü kapsamalıdır."""
+    items = load_products()
+    covered_categories: set[str] = set()
+    covered_skin_types: set[str] = set()
+
+    for item in items:
+        assert item["category"] in ALLOWED_CATEGORIES, f"Geçersiz kategori: {item['category']}"
+        assert item["price_band"] in ALLOWED_PRICE_BANDS, f"Geçersiz bütçe: {item['price_band']}"
+        assert item["usage_time"] in ALLOWED_USAGE_TIMES, f"Geçersiz kullanım zamanı: {item['usage_time']}"
+        covered_categories.add(item["category"])
+
+        for skin_type in item["skin_types"]:
+            assert skin_type in ALLOWED_SKIN_TYPES, f"Geçersiz cilt tipi: {skin_type}"
+            covered_skin_types.add(skin_type)
+
+        for concern in item["concerns"]:
+            assert concern in ALLOWED_CONCERNS, f"Geçersiz hedef: {concern}"
+
+    assert covered_categories == ALLOWED_CATEGORIES
+    assert covered_skin_types == ALLOWED_SKIN_TYPES
+
+
+def test_products_ingredients_exist_in_dictionary():
+    """Her ürünün ingredients listesi data/ingredients.json ile uyumlu olmalıdır."""
+    ingredient_names = {item["name"].strip().lower() for item in load_ingredients()}
+    products = load_products()
+
+    for product in products:
+        for ing in product["ingredients"]:
+            assert ing.strip().lower() in ingredient_names, (
+                f"Sözlükte olmayan bileşen '{ing}' bulundu: {product['id']}"
+            )
+
+
+def test_products_no_medical_claims():
+    """Örnek ürün adlarında tıbbi tedavi veya ilaç iddiası bulunmamalıdır."""
+    forbidden = ("tedavi", "iyileştirir", "hastalık", "reçete", "ilaç")
+    for product in load_products():
+        name_lower = product["name"].lower()
+        for word in forbidden:
+            assert word not in name_lower, f"Yasaklı tıbbi ifade '{word}': {product['name']}"
