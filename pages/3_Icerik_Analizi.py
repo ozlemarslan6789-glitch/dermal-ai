@@ -278,11 +278,27 @@ def _render_unknown_section(analysis: dict[str, Any]) -> None:
             "İsterseniz genel kozmetik anlamlarını yapay zekâ ile özetleyebilirsiniz."
         )
 
-        if st.button(
-            "🤖 Bilinmeyen Terimleri AI ile Açıkla",
-            key="explain_unknown_inci_btn",
-            use_container_width=True,
-        ):
+        col_explain, col_chat = st.columns(2)
+        with col_explain:
+            explain_clicked = st.button(
+                "🤖 Bilinmeyen Terimleri AI ile Açıkla",
+                key="explain_unknown_inci_btn",
+                use_container_width=True,
+            )
+        with col_chat:
+            if st.button(
+                "💬 Sohbet Asistanında Sor",
+                key="ask_unknown_inci_chat_btn",
+                use_container_width=True,
+            ):
+                terms_preview = ", ".join(unknown[:6])
+                st.session_state["chat_prefill"] = (
+                    f"Şu kozmetik içerik terimleri ne işe yarar ve cilt tipim için "
+                    f"nelere dikkat etmeliyim: {terms_preview}"
+                )[:500]
+                st.switch_page("pages/6_Sohbet_Asistani.py")
+
+        if explain_clicked:
             try:
                 with st.spinner("Kozmetik terimler açıklanıyor..."):
                     ai_notes = _explain_unknown_terms(unknown)
