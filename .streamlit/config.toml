@@ -9,7 +9,7 @@ showErrorDetails = "none"
 gatherUsageStats = false
 
 [theme]
-primaryColor = "#1F5F5B"
-backgroundColor = "#FFFFFF"
-secondaryBackgroundColor = "#F4F1EA"
-textColor = "#222222"
+primaryColor = "#F04CA8"
+backgroundColor = "#FBF4FF"
+secondaryBackgroundColor = "#F1EAFF"
+textColor = "#27164E"
