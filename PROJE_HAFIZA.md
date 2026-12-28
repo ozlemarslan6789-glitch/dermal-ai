@@ -6,7 +6,7 @@
 
 ## Durum
 - Aktif faz: **Faz 10 Tamamlandı** (`faz-10.md`) — Tüm 11 faz (Faz 0 – Faz 10) tamamlandı
-- Son tamamlanan madde: Faz 10 Gün 3 (`README.md`, `docs/teknik_rapor.md`, `docs/sunum.md`, `docs/demo_senaryosu.md`, temiz kurulum provası + `dermal-final-teslim.zip`)
+- Son tamamlanan madde: Bakım Rutini ürün ekleme formuna `peeling`, `asit` kategorileri ve kullanım sıklığı (`Her gün`, `Haftada 1–2`, `Haftada 2–3` vb.) desteği eklendi
 - Bugünkü hedef: Proje teslim edildi (yedek demo videosu kaydı sunum öncesi kullanıcı tarafından alınabilir)
 
 ## Karar defteri (kısa)
