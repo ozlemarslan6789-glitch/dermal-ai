@@ -9,13 +9,11 @@ from core.database import get_conn, init_db
 from core.recommender import recommend_products
 from core.routine import (
     DAYS_OF_WEEK,
-    analyze_product_bundle,
     build_weekly_schedule,
     customize_routine_step,
     detect_strong_actives_in_step,
     enforce_single_evening_active,
     generate_routine,
-    generate_routine_from_products,
     get_routine_tips,
     get_user_routines,
     save_user_routine,
@@ -291,135 +289,3 @@ def test_get_routine_tips_rule_based_and_red_flag_and_rate_limit(tmp_path, monke
     )
     assert limited_res["source"] == "rule_based"
     assert limited_res["rate_limited"] is True
-
-
-def test_analyze_product_bundle_detects_conflicts_duplicates_and_missing():
-    """Toplu ürün eklemede çakışan aktifler, aynı özellik/kategori tekrarları ve eksikler yakalanmalıdır."""
-    bundle = [
-        {"id": "p1", "name": "Köpük Temizleyici 1", "category": "temizleyici", "ingredients": ["aqua", "glycerin"]},
-        {"id": "p2", "name": "Jel Temizleyici 2", "category": "temizleyici", "ingredients": ["aqua", "niacinamide"]},
-        {"id": "p3", "name": "Niacinamide Serum", "category": "serum", "ingredients": ["aqua", "niacinamide"]},
-        {"id": "p4", "name": "C Vitamini Serum", "category": "serum", "ingredients": ["aqua", "ascorbic acid"]},
-        {"id": "p5", "name": "Retinol Gece Serumu", "category": "serum", "ingredients": ["aqua", "retinol"]},
-        {"id": "p6", "name": "Salisilik BHA Tonik", "category": "tonik", "ingredients": ["aqua", "salicylic acid"]},
-    ]
-    analysis = analyze_product_bundle(bundle)
-
-    assert analysis["has_alerts"] is True
-    conflict_titles = [c["title"] for c in analysis["conflicts"]]
-    assert any("Çakışan Güçlü Aktif" in t for t in conflict_titles)
-    assert any("C Vitamini" in t for t in conflict_titles)
-
-    dup_titles = [d["title"] for d in analysis["duplicates"]]
-    assert any("Temizleyici" in t for t in dup_titles)
-    assert any("Niacinamide" in t for t in dup_titles)
-
-    # Nemlendirici ve SPF eksikliği bildirilmeli
-    assert len(analysis["missing"]) == 2
-
-
-def test_generate_routine_from_products_places_items_and_alternates_actives():
-    """5-6 ürün eklendiğinde sabah/akşam rutini kurulmalı ve çakışan aktifler haftalık takvime ayrılmalıdır."""
-    bundle = [
-        {"id": "c1", "name": "Nazik Temizleyici", "category": "temizleyici", "usage_time": "her ikisi", "ingredients": ["aqua", "glycerin"]},
-        {"id": "s1", "name": "C Vitamini Serumu", "category": "serum", "usage_time": "sabah", "ingredients": ["aqua", "ascorbic acid"]},
-        {"id": "s2", "name": "Retinol Serumu", "category": "serum", "usage_time": "akşam", "ingredients": ["aqua", "retinol"]},
-        {"id": "t1", "name": "BHA Arındırıcı Tonik", "category": "tonik", "usage_time": "akşam", "ingredients": ["aqua", "salicylic acid"]},
-        {"id": "m1", "name": "Seramid Nemlendirici", "category": "nemlendirici", "usage_time": "her ikisi", "ingredients": ["aqua", "ceramide np"]},
-        {"id": "spf1", "name": "SPF 50 Güneş Kremi", "category": "güneş koruyucu", "usage_time": "sabah", "ingredients": ["aqua", "zinc oxide"]},
-    ]
-    routine = generate_routine_from_products(bundle, profile={}, skin_type="karma", sensitive=False)
-
-    morning_products = [s["product"]["name"] for s in routine["morning"] if s.get("product")]
-    assert "Nazik Temizleyici" in morning_products
-    assert "C Vitamini Serumu" in morning_products
-    assert "Seramid Nemlendirici" in morning_products
-    assert "SPF 50 Güneş Kremi" in morning_products
-    assert routine["morning"][-1]["category"] == "güneş koruyucu"
-
-    # Akşam adımında en fazla 1 güçlü aktif olmalı
-    evening_actives = [
-        grp
-        for step in routine["evening"]
-        for grp in detect_strong_actives_in_step(step)
-    ]
-    assert len(evening_actives) <= 1
-
-    # Haftalık takvimde hem Retinol hem BHA dönüşümlü gecelere ayrılmalı
-    active_nights = [d for d in routine["weekly_schedule"] if d["is_active_night"]]
-    active_groups = {d["active_group"] for d in active_nights}
-    assert "Retinol" in active_groups
-    assert "BHA" in active_groups
-
-
-def test_peeling_category_and_usage_frequency_in_routine():
-    """Peeling kategorisi ve özel kullanım sıklığı analiz ile rutin adımlarına yansımalıdır."""
-    daily_peeling = {
-        "id": "custom-1",
-        "name": "Enzim Peeling",
-        "category": "peeling",
-        "usage_time": "akşam",
-        "usage_frequency": "Her gün",
-        "ingredients": [],
-    }
-    retinol_serum = {
-        "id": "custom-2",
-        "name": "Retinol Serum",
-        "category": "serum",
-        "usage_time": "akşam",
-        "usage_frequency": "Haftada 2–3",
-        "ingredients": ["retinol"],
-    }
-    analysis = analyze_product_bundle([daily_peeling, retinol_serum])
-    conflict_titles = [c["title"] for c in analysis["conflicts"]]
-    assert any("Peeling Kullanım Sıklığı Uyarısı" in t for t in conflict_titles)
-    assert any("Çakışan Güçlü Aktif" in t for t in conflict_titles)
-
-    weekly_peeling = {
-        "id": "custom-3",
-        "name": "Nazik Kil Peeling",
-        "category": "peeling",
-        "usage_time": "akşam",
-        "usage_frequency": "Haftada 1–2",
-        "ingredients": [],
-    }
-    routine = generate_routine_from_products(
-        [weekly_peeling],
-        profile={},
-        skin_type="normal",
-        sensitive=False,
-    )
-    peeling_steps = [
-        s for s in routine["evening"] if (s.get("product") or {}).get("name") == "Nazik Kil Peeling"
-    ]
-    assert len(peeling_steps) == 1
-    assert peeling_steps[0]["frequency"] == "Haftada 1–2"
-    assert any(
-        d["is_active_night"] and d["active_group"] == "Peeling"
-        for d in routine["weekly_schedule"]
-    )
-
-    # Asit kategorisi de aynı şekilde sıklık uyarısı ve akşam aktif yerleşimi almalı
-    acid_product = {
-        "id": "custom-4",
-        "name": "Glikolik Asit Solüsyonu",
-        "category": "asit",
-        "usage_time": "akşam",
-        "usage_frequency": "Haftada 2–3",
-        "ingredients": [],
-    }
-    acid_conflict = analyze_product_bundle([acid_product, retinol_serum])
-    assert any(
-        "Çakışan Güçlü Aktif" in c["title"] for c in acid_conflict["conflicts"]
-    )
-    acid_routine = generate_routine_from_products(
-        [acid_product],
-        profile={},
-        skin_type="normal",
-        sensitive=False,
-    )
-    acid_steps = [
-        s for s in acid_routine["evening"] if (s.get("product") or {}).get("name") == "Glikolik Asit Solüsyonu"
-    ]
-    assert len(acid_steps) == 1
-    assert acid_steps[0]["frequency"] == "Haftada 2–3"

@@ -13,24 +13,18 @@ from core.routine import (
     MEDICAL_CONSULT_NOTE,
     PATCH_TEST_NOTE,
     SINGLE_ACTIVE_RULE_NOTE,
-    USAGE_FREQUENCY_OPTIONS,
-    analyze_product_bundle,
     build_weekly_schedule,
     customize_routine_step,
     generate_routine,
-    generate_routine_from_products,
     get_routine_tips,
     get_user_routines,
     save_user_routine,
 )
-from core.security import clean_text
 from core.ui import page_header, require_login
 
 # Ekran oturum durumu anahtarları
 _STATE_KEY = "routine_draft"
 _TIPS_KEY = "routine_tips_result"
-_CUSTOM_PRODUCTS_KEY = "routine_custom_products"
-_LAST_ALERT_SIG_KEY = "routine_last_alert_sig"
 
 
 def _resolve_skin_context(user_id: int) -> tuple[dict[str, Any], str, bool, bool]:
@@ -294,219 +288,6 @@ def _render_tips_section(
                 st.caption("Günlük AI ipucu sınırına ulaşıldığı için kural tabanlı ipucu gösterildi.")
 
 
-def _render_bundle_alerts(analysis: dict[str, Any]) -> None:
-    """Toplu ürün analizindeki çakışma, aynı özellik ve eksik adım uyarılarını gösterir."""
-    conflicts = analysis.get("conflicts") or []
-    duplicates = analysis.get("duplicates") or []
-    missing = analysis.get("missing") or []
-
-    for item in conflicts:
-        msg = f"**{item.get('title', 'Çakışma Uyarısı')}**\n\n{item.get('message', '')}"
-        if item.get("severity") == "error":
-            st.error(msg, icon="🚨")
-        else:
-            st.warning(msg, icon="⚠️")
-
-    for dup in duplicates:
-        st.warning(
-            f"**{dup.get('title', 'Benzer Ürün Uyarısı')}**\n\n{dup.get('message', '')}",
-            icon="🔁",
-        )
-
-    for miss_msg in missing:
-        st.info(miss_msg, icon="ℹ️")
-
-
-def _render_bundle_builder(
-    user_id: int,
-    catalog_products: list[dict[str, Any]],
-    candidate_products: list[dict[str, Any]],
-    profile: dict[str, Any],
-    skin_type: str,
-    sensitive: bool,
-) -> None:
-    """Aynı anda 5-6 ürün ekleyip çakışma/benzerlik uyarısı alma ve otomatik rutin kurma alanı."""
-    bundle_tab, profile_tab = st.tabs(
-        ["🧺 Ürünlerimi Toplu Ekle (5–6 Ürün)", "✨ Profilime Göre Otomatik Öner"]
-    )
-
-    with bundle_tab:
-        st.caption(
-            "Kullandığınız veya almayı düşündüğünüz 5–6 ürünü aynı anda seçin ya da "
-            "kendi ürününüzü ekleyin. Çakışan aktifler ve aynı özellikteki ürünler "
-            "anında bildirilir; ardından size özel sabah/akşam rutini otomatik kurulur."
-        )
-
-        # Katalogdan çoklu ürün seçimi
-        prod_by_label: dict[str, dict[str, Any]] = {}
-        catalog_labels: list[str] = []
-        for prod in catalog_products:
-            label = f"{prod.get('name', 'Ürün')} ({prod.get('category', '')})"
-            catalog_labels.append(label)
-            prod_by_label[label] = prod
-
-        selected_labels = st.multiselect(
-            "Katalogdan Ürünleri Seçin (birden fazla seçebilirsiniz)",
-            options=catalog_labels,
-            placeholder="Örn. Temizleyici, C Vitamini, Retinol, Nemlendirici, SPF...",
-        )
-
-        # Kullanıcının kendi özel ürününü ekleme formu
-        custom_products: list[dict[str, Any]] = list(
-            st.session_state.get(_CUSTOM_PRODUCTS_KEY) or []
-        )
-        with st.expander("➕ Listede Olmayan Kendi Ürününü Ekle"):
-            with st.form("add_custom_product_form", clear_on_submit=True):
-                c_name = st.text_input(
-                    "Ürün Adı",
-                    max_chars=80,
-                    placeholder="Örn. X Marka Retinol %0.5 Serum",
-                )
-                col1, col2, col3 = st.columns(3)
-                with col1:
-                    c_cat = st.selectbox(
-                        "Kategori",
-                        options=[
-                            "temizleyici",
-                            "tonik",
-                            "peeling",
-                            "asit",
-                            "serum",
-                            "nemlendirici",
-                            "güneş koruyucu",
-                        ],
-                    )
-                with col2:
-                    c_time = st.selectbox(
-                        "Kullanım Zamanı",
-                        options=["her ikisi", "sabah", "akşam"],
-                    )
-                with col3:
-                    c_freq = st.selectbox(
-                        "Kullanım Sıklığı",
-                        options=list(USAGE_FREQUENCY_OPTIONS),
-                    )
-                c_active = st.text_input(
-                    "Öne Çıkan İçerik / Özellik (isteğe bağlı)",
-                    max_chars=120,
-                    placeholder="Örn. Retinol, Salicylic Acid, Glycolic Acid, Vitamin C, Niacinamide",
-                )
-                add_custom = st.form_submit_button("Listeye Ekle")
-
-            if add_custom:
-                safe_name = clean_text(c_name, 80)
-                if not safe_name:
-                    st.warning("Lütfen ürün adı girin.")
-                else:
-                    safe_active = clean_text(c_active, 120)
-                    custom_products.append(
-                        {
-                            "id": f"custom-{len(custom_products) + 1}",
-                            "name": safe_name,
-                            "category": c_cat,
-                            "usage_time": c_time,
-                            "usage_frequency": c_freq,
-                            "ingredients": [x.strip() for x in safe_active.split(",") if x.strip()],
-                        }
-                    )
-                    st.session_state[_CUSTOM_PRODUCTS_KEY] = custom_products
-                    st.toast(f"'{safe_name}' ürün listenize eklendi.", icon="🧴")
-                    st.rerun()
-
-        if custom_products:
-            st.markdown("**Eklediğiniz Özel Ürünler:**")
-            for idx, cp in enumerate(custom_products):
-                col_info, col_del = st.columns([5, 1])
-                ing_text = ", ".join(cp.get("ingredients") or [])
-                freq_text = cp.get("usage_frequency") or "Belirtilmedi"
-                col_info.caption(
-                    f"• **{cp['name']}** ({cp['category']} · {cp['usage_time']} · {freq_text})"
-                    + (f" — _{ing_text}_" if ing_text else "")
-                )
-                if col_del.button("Sil", key=f"del_custom_prod_{idx}"):
-                    custom_products.pop(idx)
-                    st.session_state[_CUSTOM_PRODUCTS_KEY] = custom_products
-                    st.rerun()
-
-        combined_products: list[dict[str, Any]] = [
-            prod_by_label[lbl] for lbl in selected_labels if lbl in prod_by_label
-        ] + custom_products
-
-        if combined_products:
-            st.caption(f"📦 Toplam Seçili Ürün: **{len(combined_products)}**")
-            analysis = analyze_product_bundle(combined_products)
-
-            # Yeni bir çakışma/benzerlik durumu oluştuğunda anlık bildirim (toast) gönder
-            alert_sig = (
-                len(combined_products),
-                len(analysis["conflicts"]),
-                len(analysis["duplicates"]),
-            )
-            if (analysis["conflicts"] or analysis["duplicates"]) and (
-                st.session_state.get(_LAST_ALERT_SIG_KEY) != alert_sig
-            ):
-                st.toast(
-                    f"⚠️ {len(analysis['conflicts'])} çakışma ve "
-                    f"{len(analysis['duplicates'])} benzer ürün uyarısı tespit edildi!",
-                    icon="⚠️",
-                )
-                st.session_state[_LAST_ALERT_SIG_KEY] = alert_sig
-
-            _render_bundle_alerts(analysis)
-
-            if st.button(
-                "🧪 Ürünlerimle Otomatik Rutin Oluştur",
-                type="primary",
-                use_container_width=True,
-            ):
-                with st.spinner("Ürünleriniz analiz edilip sabah/akşam rutini kuruluyor..."):
-                    generated = generate_routine_from_products(
-                        combined_products,
-                        profile=profile,
-                        skin_type=skin_type,
-                        sensitive=sensitive,
-                    )
-                    generated["user_id"] = user_id
-                    generated["saved"] = False
-                    st.session_state[_STATE_KEY] = generated
-                    st.session_state.pop(_TIPS_KEY, None)
-                if analysis["conflicts"] or analysis["duplicates"]:
-                    st.toast(
-                        "Çakışan aktifler ayrı gecelere bölünerek güvenli rutin oluşturuldu.",
-                        icon="🛡️",
-                    )
-                else:
-                    st.toast("Ürünlerinizle otomatik rutin oluşturuldu!", icon="✅")
-                st.rerun()
-
-    with profile_tab:
-        st.caption(
-            "Hiç ürün seçmeden yalnızca cilt profilinize ve hedeflerinize göre "
-            "örnek ürünlerle otomatik rutin oluşturun."
-        )
-        if st.button(
-            "✨ Profilime Göre Otomatik Rutin Oluştur",
-            type="secondary",
-            use_container_width=True,
-        ):
-            with st.spinner("Cilt profilinize göre sabah ve akşam rutini hazırlanıyor..."):
-                generated = generate_routine(
-                    profile=profile,
-                    skin_type=skin_type,
-                    sensitive=sensitive,
-                    recommended_products=candidate_products,
-                )
-                generated["user_id"] = user_id
-                generated["saved"] = False
-                st.session_state[_STATE_KEY] = generated
-                st.session_state.pop(_TIPS_KEY, None)
-            st.success(
-                "Profilinize uygun sabah/akşam rutini ve haftalık takvim oluşturuldu. "
-                "Adımları inceleyip aşağıdaki düğmeyle kaydedebilirsiniz."
-            )
-            st.rerun()
-
-
 def render_routine_page() -> None:
     """Bakım rutini sayfasını çizer."""
     st.set_page_config(
@@ -543,17 +324,29 @@ def render_routine_page() -> None:
             draft = None
 
     candidate_products = _get_candidate_products(profile, skin_type, sensitive)
-    all_catalog_products = list(load_products())
 
-    # --- Toplu Ürün Ekleme, Çakışma/Benzerlik Uyarısı ve Otomatik Rutin ---
-    _render_bundle_builder(
-        user_id=user_id,
-        catalog_products=all_catalog_products,
-        candidate_products=candidate_products,
-        profile=profile,
-        skin_type=skin_type,
-        sensitive=sensitive,
-    )
+    # Üstteki tek birincil eylem düğmesi
+    if st.button(
+        "✨ Profilime Göre Otomatik Rutin Oluştur",
+        type="primary",
+        use_container_width=True,
+    ):
+        with st.spinner("Cilt profilinize göre sabah ve akşam rutini hazırlanıyor..."):
+            generated = generate_routine(
+                profile=profile,
+                skin_type=skin_type,
+                sensitive=sensitive,
+                recommended_products=candidate_products,
+            )
+            generated["user_id"] = user_id
+            generated["saved"] = False
+            st.session_state[_STATE_KEY] = generated
+            st.session_state.pop(_TIPS_KEY, None)
+        st.success(
+            "Profilinize uygun sabah/akşam rutini ve haftalık takvim oluşturuldu. "
+            "Adımları inceleyip aşağıdaki düğmeyle kaydedebilirsiniz."
+        )
+        st.rerun()
 
     if draft is None:
         st.info(
