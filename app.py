@@ -1,6 +1,5 @@
 """DERMAL açılış, güvenlik/rıza bilgilendirmesi ve kayıt/giriş ekranı."""
 
-from html import escape
 from typing import Any
 
 import streamlit as st
@@ -10,7 +9,7 @@ from core.database import init_db
 from core.profile import get_latest_quiz, get_profile
 from core.routine import get_user_routines
 from core.security import MAX_EMAIL_LEN, MAX_NAME_LEN, MAX_PASSWORD_BYTES
-from core.ui import image_data_uri, logout, page_header
+from core.ui import logout, page_header
 
 # Üç adımlı değer önerisi kartlarının içerikleri
 VALUE_STEPS = (
@@ -58,32 +57,6 @@ MODULE_GUIDE = (
         "Genel cilt bakımı sorularınız için korumalı asistana danışın.",
     ),
 )
-
-
-def _render_landing_hero() -> None:
-    """Açılış ekranında pembe-lila şablon karşılama banner'ını çizer."""
-    model_uri = image_data_uri("model.png")
-    img_html = (
-        f'<img class="dermal-hero-img" src="{model_uri}" alt="DERMAL" />'
-        if model_uri
-        else ""
-    )
-    st.markdown(
-        f"""
-        <div class="dermal-hero">
-            <div class="dermal-hero-text dermal-landing-intro">
-                <em>Akıllı Cilt Bakım Asistanınız</em>
-                <h2>Cildinizi Daha İyi Tanıyın, <strong>Doğru Adımları Atın!</strong></h2>
-                <p>
-                    DERMAL ile cilt tipinizi genel hatlarıyla analiz edin, kozmetik ürün
-                    içeriklerini (INCI) keşfedin ve size özel bakım rutini oluşturun.
-                </p>
-            </div>
-            {img_html}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
 
 
 def _render_value_steps() -> None:
@@ -185,62 +158,17 @@ def _render_auth_tabs() -> None:
             st.error(result.message)
 
 
-def _render_dashboard_hero(display_name: str) -> None:
-    """Oturum açmış kullanıcı için şablondaki üst karşılama kartını çizer."""
-    safe_name = escape(display_name)
-    hero_uri = image_data_uri("hero.png")
-    img_html = (
-        f'<img class="dermal-hero-img" src="{hero_uri}" alt="DERMAL" />'
-        if hero_uri
-        else ""
-    )
-    st.markdown(
-        f"""
-        <div class="dermal-hero">
-            <div class="dermal-hero-text">
-                <h1>Merhaba {safe_name}! 👋</h1>
-                <h2>Cildiniz için en doğru bakım önerileri burada.</h2>
-                <p>Sağlıklı, ışıltılı ve dengeli bir cilt için DERMAL her zaman yanınızda.</p>
-            </div>
-            {img_html}
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
 def _render_profile_summary_card(user_id: int) -> None:
-    """Ana panelde kullanıcının kayıtlı cilt profili ve test özetini çizer."""
+    """Ana panelde kullanıcının kayıtlı cilt profili ve test özetini gösterir."""
     profile = get_profile(user_id)
     latest_quiz = get_latest_quiz(user_id)
 
-    # Profil doluluk oranına göre görsel özet skoru (yalnızca arayüz göstergesi)
-    score_pct = 35
-    if latest_quiz is not None:
-        score_pct += 35
-    if profile is not None:
-        score_pct += 25
-    deg = int(score_pct * 3.6)
-
     with st.container(border=True):
-        st.markdown("### ✧ Cilt Analiziniz")
+        st.markdown("### 🧪 Cilt Profili Özeti")
         if latest_quiz is not None:
-            skin_label = escape(str(latest_quiz.get("label", "Belirtilmedi")))
             badge_icon = "🟠" if latest_quiz.get("sensitive") else "🟢"
             st.markdown(
-                f"""
-                <div class="dermal-score-wrap">
-                    <div class="dermal-score" style="background:conic-gradient(from 220deg,#f14ba8,#8a40e2 {deg}deg,#f0e6fb {deg}deg)">
-                        <b>{score_pct}%</b>
-                        <small>Profil<br>Tamamlandı</small>
-                    </div>
-                    <div>
-                        <span class="dermal-chip">{badge_icon} Büyük olasılıkla {skin_label}</span>
-                        <p class="dermal-note">✧ Cilt tipiniz ve öncelikleriniz doğrultusunda genel bilgilendirme önerileri hazırlanabilir.</p>
-                    </div>
-                </div>
-                """,
-                unsafe_allow_html=True,
+                f"**Aktif Cilt Tipi:** {badge_icon} Büyük olasılıkla {latest_quiz['label']}"
             )
         else:
             st.caption(
@@ -276,38 +204,24 @@ def _render_profile_summary_card(user_id: int) -> None:
 
 
 def _render_routine_summary_card(user_id: int) -> None:
-    """Ana panelde kullanıcının kayıtlı sabah ve akşam bakım rutini özetini çizer."""
+    """Ana panelde kullanıcının kayıtlı sabah ve akşam bakım rutini özetini gösterir."""
     routines = get_user_routines(user_id)
     morning_steps = routines.get("sabah") or []
     evening_steps = routines.get("akşam") or []
 
     with st.container(border=True):
-        st.markdown("### 🗓️ Günlük Bakım Rutininiz")
+        st.markdown("### 🗓️ Aktif Bakım Rutini")
         if morning_steps or evening_steps:
-            morning_html = "".join(
-                f"<p>✅ {escape(str(step.get('title', '')))}</p>"
-                for step in morning_steps
-                if step.get("title")
-            ) or "<p>Henüz sabah adımı eklenmedi.</p>"
-            evening_html = "".join(
-                f"<p>✅ {escape(str(step.get('title', '')))}</p>"
-                for step in evening_steps
-                if step.get("title")
-            ) or "<p>Henüz akşam adımı eklenmedi.</p>"
-
-            st.markdown(
-                f"""
-                <div class="dermal-routine-box dermal-routine-morning">
-                    <h4>☀ Sabah Rutini ({len(morning_steps)} adım)</h4>
-                    {morning_html}
-                </div>
-                <div class="dermal-routine-box dermal-routine-night">
-                    <h4>☾ Akşam Rutini ({len(evening_steps)} adım)</h4>
-                    {evening_html}
-                </div>
-                """,
-                unsafe_allow_html=True,
-            )
+            if morning_steps:
+                morning_titles = " → ".join(
+                    str(step.get("title", "")) for step in morning_steps if step.get("title")
+                )
+                st.markdown(f"**☀️ Sabah ({len(morning_steps)} adım):** {morning_titles}")
+            if evening_steps:
+                evening_titles = " → ".join(
+                    str(step.get("title", "")) for step in evening_steps if step.get("title")
+                )
+                st.markdown(f"**🌙 Akşam ({len(evening_steps)} adım):** {evening_titles}")
         else:
             st.caption(
                 "Henüz kayıtlı bir sabah veya akşam bakım rutininiz yok. "
@@ -322,33 +236,14 @@ def _render_routine_summary_card(user_id: int) -> None:
         )
 
 
-def _render_footer() -> None:
-    """Şablon altındaki 4 özellik + slogan şeridini çizer."""
-    st.markdown(
-        """
-        <div class="dermal-footer">
-            <div class="dermal-footer-item">♢<div><b>Güvenli ve Özel</b><small>Verileriniz yerel olarak korunur.</small></div></div>
-            <div class="dermal-footer-item">ϟ<div><b>Hızlı ve Akıllı</b><small>Anında içerik analizi alın.</small></div></div>
-            <div class="dermal-footer-item">♡<div><b>Kullanıcı Dostu</b><small>Sade ve kolay kullanım.</small></div></div>
-            <div class="dermal-footer-item">♧<div><b>Bilgilendirme Odaklı</b><small>Şeffaf kozmetik rehberi.</small></div></div>
-            <p class="dermal-slogan">Daha sağlıklı bir cilt,<br>daha mutlu bir sen! ♥</p>
-        </div>
-        """,
-        unsafe_allow_html=True,
-    )
-
-
 def _render_authenticated_home(user: dict[str, Any]) -> None:
     """Giriş yapmış kullanıcıya karşılama kartını, profil özetini ve modül rehberini çizer."""
-    display_name = str(user.get("display_name") or "Kullanıcı")
     plan_badge = (
         "⭐ Premium Plan" if user.get("plan") == "premium" else "🌱 Ücretsiz Plan"
     )
 
-    _render_dashboard_hero(display_name)
-
     with st.container(border=True):
-        st.markdown(f"### Hoş geldin, {display_name}!")
+        st.markdown(f"### Hoş geldin, {user.get('display_name', 'Kullanıcı')}!")
         st.caption(f"Hesap: {user.get('email', '')} · Üyelik: {plan_badge}")
         st.write(
             "Sol menüdeki adımları izleyerek cilt profilinizi oluşturabilir, "
@@ -358,11 +253,8 @@ def _render_authenticated_home(user: dict[str, Any]) -> None:
             logout()
             st.rerun()
 
-    left_main, right_main = st.columns(2)
-    with left_main:
-        _render_profile_summary_card(int(user["id"]))
-    with right_main:
-        _render_routine_summary_card(int(user["id"]))
+    _render_profile_summary_card(int(user["id"]))
+    _render_routine_summary_card(int(user["id"]))
 
     st.divider()
     st.markdown("### Modül Rehberi")
@@ -373,21 +265,24 @@ def _render_authenticated_home(user: dict[str, Any]) -> None:
             st.markdown(f"**{mod_title}**")
             st.caption(mod_desc)
 
-    _render_footer()
-
 
 def render_home() -> None:
     """Açılış ekranını, güvenlik adımını veya oturum sonrası karşılama ekranını çizer."""
     st.set_page_config(
         page_title="DERMAL – Cilt Bakımı Bilgilendirme Rehberi",
-        page_icon="🪷",
-        layout="wide",
+        page_icon="🌿",
+        layout="centered",
     )
     init_db()
 
     page_header(
-        "🪷 DERMAL",
+        "🌿 DERMAL",
         "Kişiselleştirilmiş Cilt Bakımı ve Kozmetik İçerik Bilgilendirme Rehberi",
+    )
+    st.write(
+        "DERMAL, kozmetik ürün içeriklerini daha kolay anlamanıza ve kendi cilt "
+        "bakım rutininizi planlamanıza yardımcı olmak için tasarlanmış genel bir "
+        "bilgilendirme uygulamasıdır."
     )
 
     current_user = st.session_state.get("user")
@@ -395,12 +290,11 @@ def render_home() -> None:
         _render_authenticated_home(current_user)
         return
 
-    _render_landing_hero()
+    st.divider()
     _render_value_steps()
     st.divider()
     _render_security_notice()
     _render_auth_tabs()
-    _render_footer()
 
 
 def main() -> None:
